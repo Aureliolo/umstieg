@@ -1,0 +1,92 @@
+[
+ {
+  "id": "sitten",
+  "question": "Ich bin in Zürich HB. Nächster Zug nach Sitten?",
+  "expected": "Sion"
+ },
+ {
+  "id": "martinach",
+  "question": "Ich bin in Zürich HB. Wann fährt der nächste Zug nach Martinach?",
+  "expected": "Martigny"
+ },
+ {
+  "id": "delsberg",
+  "question": "Ich bin in Zürich HB. Nächste Verbindung nach Delsberg?",
+  "expected": "Delémont"
+ },
+ {
+  "id": "bellenz",
+  "question": "Ich bin in Zürich HB. Nächster Zug nach Bellenz?",
+  "expected": "Bellinzona"
+ },
+ {
+  "id": "neuenburg",
+  "question": "Ich bin in Zürich HB. Wann fährt der nächste Zug nach Neuenburg?",
+  "expected": "Neuchâtel"
+ },
+ {
+  "id": "soleure",
+  "question": "Je suis à Zürich HB. Prochain train pour Soleure ?",
+  "expected": "Solothurn"
+ },
+ {
+  "id": "vivis",
+  "question": "Ich bin in Zürich HB. Nächster Zug nach Vivis?",
+  "expected": "Vevey"
+ },
+ {
+  "id": "briga",
+  "question": "Sono a Zürich HB. Il prossimo treno per Briga?",
+  "expected": "Brig"
+ },
+ {
+  "id": "soletta",
+  "question": "Sono a Zürich HB. Prossimo treno per Soletta?",
+  "expected": "Solothurn"
+ },
+ {
+  "id": "berna",
+  "question": "Sono a Zürich HB. Prossimo treno per Berna?",
+  "expected": "Bern"
+ },
+ {
+  "id": "ginevra",
+  "question": "Sono a Zürich HB. Il prossimo treno per Ginevra?",
+  "expected": "Genève"
+ },
+ {
+  "id": "basle",
+  "question": "I'm at Zürich HB. Next train to Basle?",
+  "expected": "Basel SBB"
+ },
+ {
+  "id": "bale",
+  "question": "Je suis à Zürich HB. Prochain train pour Bâle ?",
+  "expected": "Basel SBB"
+ },
+ {
+  "id": "mailand",
+  "question": "Ich bin in Zürich HB. Nächster Zug nach Mailand?",
+  "expected": "Milano Centrale"
+ },
+ {
+  "id": "lucerne",
+  "question": "I'm at Zürich HB right now. What's the next train to Lucerne, and when do I arrive?",
+  "expected": "Luzern"
+ },
+ {
+  "id": "coire",
+  "question": "Je suis à Zürich HB. Prochain train pour Coire ?",
+  "expected": "Chur"
+ },
+ {
+  "id": "airport",
+  "question": "I'm at Bern station. When is the next train to Zurich Airport?",
+  "expected": "Zürich Flughafen"
+ },
+ {
+  "id": "ctl-luzern",
+  "question": "Ich bin in Zürich HB. Nächster Zug nach Luzern?",
+  "expected": "Luzern"
+ }
+]

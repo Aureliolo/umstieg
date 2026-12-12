@@ -1,0 +1,1 @@
+{"url":"https://transport.opendata.ch/v1/locations?type=station&query=Soletta","fetched":"2026-12-11T23:07:04.996Z","body":"{\"stations\":[{\"id\":\"8595001\",\"name\":\"Chur, Boletta\",\"score\":null,\"coordinate\":{\"type\":\"WGS84\",\"x\":46.849425,\"y\":9.520283},\"distance\":null,\"icon\":\"bus\"}]}"}

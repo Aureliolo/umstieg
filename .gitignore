@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+.pytest_cache/
+.ruff_cache/
+.lane/
+CLAUDE.local.md
+cockpit-status.js
+.claude/

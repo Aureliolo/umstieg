@@ -1,0 +1,88 @@
+"""The search_connections tool: replays recorded timetable replies or calls the live API."""
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, cast
+
+import httpx
+
+RECORDINGS = Path(__file__).resolve().parents[2] / "data" / "recordings"
+API = "https://transport.opendata.ch/v1/connections"
+SWISS_UIC_PREFIX = "85"
+NO_CONNECTION: dict[str, Any] = {"connections": [], "note": "no connection found"}
+
+TOOL_NAME = "search_connections"
+TOOL_DESCRIPTION = "Find the next public transport connection between two places in Switzerland."
+TOOL_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["origin", "destination"],
+    "properties": {"origin": {"type": "string"}, "destination": {"type": "string"}},
+}
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    """What the model is told, plus what the span records. The resolved fields are None on a miss.
+
+    The API gives some address-like stops no id, which is stored as "" and counts as foreign.
+    """
+
+    payload: dict[str, Any]
+    resolved: str | None = None
+    resolved_id: str | None = None
+
+    @property
+    def miss(self) -> bool:
+        return self.resolved is None
+
+    @property
+    def foreign(self) -> bool | None:
+        if self.resolved_id is None:
+            return None
+        return not self.resolved_id.startswith(SWISS_UIC_PREFIX)
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^\w]+", "_", unicodedata.normalize("NFD", name))
+
+
+def _trim(body: str) -> SearchResult:
+    connections = cast("list[dict[str, Any]]", json.loads(body).get("connections") or [])
+    if not connections:
+        return SearchResult(NO_CONNECTION)
+    first = connections[0]
+    start, end = first["from"], first["to"]
+    payload = {
+        "connections": [
+            {
+                "from": start["station"]["name"],
+                "to": end["station"]["name"],
+                "departure": start["departure"],
+                "arrival": end["arrival"],
+                "duration": first["duration"],
+                "transfers": first.get("transfers"),
+            },
+        ],
+    }
+    return SearchResult(payload, end["station"]["name"], end["station"]["id"] or "")
+
+
+def search_connections(origin: str, destination: str, *, live: bool) -> SearchResult:
+    """Replay is keyed by destination only, since every recording was fetched from the question's own origin."""
+    if live:
+        reply = httpx.get(
+            API,
+            params={"limit": 1, "from": origin, "to": destination},
+            headers={"User-Agent": "umstieg"},
+            timeout=30,
+        )
+        reply.raise_for_status()
+        return _trim(reply.text)
+    recording = RECORDINGS / f"connections_{slug(destination)}.json"
+    if not recording.exists():
+        return SearchResult(NO_CONNECTION)
+    return _trim(json.loads(recording.read_text("utf-8"))["body"])

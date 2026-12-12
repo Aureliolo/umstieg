@@ -1,0 +1,192 @@
+"""The tool loop for both providers, traced as one invoke_agent span with an execute_tool span per call."""
+
+import json
+import os
+from dataclasses import dataclass
+from typing import Any, Protocol, cast
+
+import anthropic
+import openai
+import sentry_sdk
+from sentry_sdk.consts import OP, SPANDATA
+
+from umstieg.search import TOOL_DESCRIPTION, TOOL_NAME, TOOL_SCHEMA, search_connections
+
+SYSTEM = (
+    "You are a Swiss train travel assistant. Use search_connections to answer. Reply briefly in the user's language."
+)
+MAX_TURNS = 6
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
+# USD per million tokens, input and output.
+PRICES = {"haiku": (0.10, 0.50), "sonnet": (2.0, 10.0), "opus": (4.0, 20.0)}
+CACHE_READ, CACHE_WRITE = 0.1, 1.25
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    id: str
+    origin: str
+    destination: str
+
+
+@dataclass(frozen=True)
+class Turn:
+    text: str
+    calls: list[ToolCall]
+    cost_usd: float
+
+
+@dataclass(frozen=True)
+class Answer:
+    text: str
+    cost_usd: float
+    stopped: str | None = None
+
+
+class Provider(Protocol):
+    def turn(self) -> Turn: ...
+
+    def add_results(self, results: list[tuple[ToolCall, str]]) -> None: ...
+
+
+def _price(model: str) -> tuple[float, float]:
+    for family, price in PRICES.items():
+        if family in model:
+            return price
+    msg = f"no price for {model}"
+    raise ValueError(msg)
+
+
+class AnthropicProvider:
+    def __init__(self, client: anthropic.Anthropic, model: str, question: str) -> None:
+        self._client = client
+        self._model = model
+        self._price = _price(model)
+        self._messages: list[Any] = [{"role": "user", "content": question}]
+
+    def turn(self) -> Turn:
+        reply = self._client.messages.create(
+            model=self._model,
+            max_tokens=4000,
+            system=SYSTEM,
+            tools=[{"name": TOOL_NAME, "description": TOOL_DESCRIPTION, "input_schema": TOOL_SCHEMA}],
+            messages=self._messages,
+            output_config={"effort": "low"},
+            thinking={"type": "disabled"},
+        )
+        self._messages.append(
+            {"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in reply.content]},
+        )
+        use = reply.usage
+        price_in, price_out = self._price
+        cost = (
+            use.input_tokens * price_in
+            + use.output_tokens * price_out
+            + (use.cache_read_input_tokens or 0) * price_in * CACHE_READ
+            + (use.cache_creation_input_tokens or 0) * price_in * CACHE_WRITE
+        ) / 1e6
+        text = " ".join(b.text for b in reply.content if b.type == "text")
+        calls = [
+            ToolCall(b.id, str(args.get("origin", "")), str(args.get("destination", "")))
+            for b in reply.content
+            if b.type == "tool_use"
+            for args in [cast("dict[str, Any]", b.input)]
+        ]
+        return Turn(text, calls, cost)
+
+    def add_results(self, results: list[tuple[ToolCall, str]]) -> None:
+        blocks = [{"type": "tool_result", "tool_use_id": call.id, "content": content} for call, content in results]
+        self._messages.append({"role": "user", "content": blocks})
+
+
+class OpenRouterProvider:
+    def __init__(self, client: openai.OpenAI, model: str, question: str) -> None:
+        self._client = client
+        self._model = model
+        self._messages: list[Any] = [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": question},
+        ]
+
+    def turn(self) -> Turn:
+        reply = self._client.chat.completions.create(
+            model=self._model,
+            max_tokens=3000,
+            messages=self._messages,
+            tools=[
+                {
+                    "type": "function",
+                    "function": {"name": TOOL_NAME, "description": TOOL_DESCRIPTION, "parameters": TOOL_SCHEMA},
+                },
+            ],
+        )
+        message = reply.choices[0].message
+        self._messages.append(message.model_dump(include={"role", "content", "tool_calls"}, exclude_none=True))
+        calls = [
+            ToolCall(c.id, str(args.get("origin", "")), str(args.get("destination", "")))
+            for c in message.tool_calls or []
+            if c.type == "function"
+            for args in [cast("dict[str, Any]", json.loads(c.function.arguments or "{}"))]
+        ]
+        return Turn(message.content or "", calls, 0.0)
+
+    def add_results(self, results: list[tuple[ToolCall, str]]) -> None:
+        self._messages.extend(
+            {"role": "tool", "tool_call_id": call.id, "content": content} for call, content in results
+        )
+
+
+def make_provider(model: str, question: str) -> Provider:
+    if model.startswith("claude-"):
+        return AnthropicProvider(anthropic.Anthropic(), model, question)
+    if not model.endswith(":free"):
+        msg = "only claude- ids and OpenRouter ids ending :free are accepted"
+        raise ValueError(msg)
+    return OpenRouterProvider(
+        openai.OpenAI(base_url=OPENROUTER_URL, api_key=os.environ["OPENROUTER_API_KEY"]),
+        model,
+        question,
+    )
+
+
+def _execute(call: ToolCall, *, live: bool) -> str:
+    with sentry_sdk.start_span(
+        name=f"execute_tool {TOOL_NAME}",
+        attributes={
+            "sentry.op": OP.GEN_AI_EXECUTE_TOOL,
+            SPANDATA.GEN_AI_OPERATION_NAME: "execute_tool",
+            SPANDATA.GEN_AI_TOOL_NAME: TOOL_NAME,
+            "umstieg.asked": call.destination,
+        },
+    ) as span:
+        result = search_connections(call.origin, call.destination, live=live)
+        span.set_attribute("umstieg.miss", result.miss)
+        if result.resolved is not None and result.resolved_id is not None:
+            span.set_attribute("umstieg.resolved", result.resolved)
+            span.set_attribute("umstieg.resolved_id", result.resolved_id)
+            span.set_attribute("umstieg.foreign", bool(result.foreign))
+        return json.dumps(result.payload, ensure_ascii=False)
+
+
+def run(provider: Provider, model: str, *, live: bool, max_usd: float) -> Answer:
+    spent = 0.0
+    text = ""
+    with sentry_sdk.start_span(
+        name="invoke_agent umstieg",
+        attributes={
+            "sentry.op": OP.GEN_AI_INVOKE_AGENT,
+            SPANDATA.GEN_AI_OPERATION_NAME: "invoke_agent",
+            SPANDATA.GEN_AI_AGENT_NAME: "umstieg",
+            SPANDATA.GEN_AI_REQUEST_MODEL: model,
+        },
+    ):
+        for _ in range(MAX_TURNS):
+            if spent > max_usd:
+                return Answer(text, spent, "budget")
+            turn = provider.turn()
+            spent += turn.cost_usd
+            text = turn.text
+            if not turn.calls:
+                return Answer(text, spent)
+            provider.add_results([(call, _execute(call, live=live)) for call in turn.calls])
+    return Answer(text, spent, "turns")

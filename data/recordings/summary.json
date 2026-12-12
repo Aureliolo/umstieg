@@ -1,0 +1,641 @@
+[
+ {
+  "n": "Lucerne",
+  "from": "Zürich HB",
+  "to": "Lucens",
+  "id": "8504121",
+  "dur": "04:13:00",
+  "top3": "Lucens | Lucelle | Lucy"
+ },
+ {
+  "n": "Lucerna",
+  "from": "Zürich HB",
+  "to": "Lucens",
+  "id": "8504121",
+  "dur": "04:13:00",
+  "top3": "Lucens | Lucelle | Lucy"
+ },
+ {
+  "n": "Luzern",
+  "from": "Zürich HB",
+  "to": "Luzern",
+  "id": "8505000",
+  "dur": "00:41:00",
+  "top3": "Luzern | Luzern, Bahnhof | Luzern, Kantonalbank"
+ },
+ {
+  "n": "Geneva",
+  "from": "Zürich HB",
+  "to": "Genève",
+  "id": "8501008",
+  "dur": "04:41:00",
+  "top3": "Genève | Genève, Gos | Genève, Rive"
+ },
+ {
+  "n": "Genf",
+  "from": "Zürich HB",
+  "to": "Bern, Galgenfeld",
+  "id": "8590049",
+  "dur": "01:21:00",
+  "top3": "Bern, Galgenfeld | Biel/Bienne Bözingenfeld/Champ | Muri b. Bern, Gümligenfeld"
+ },
+ {
+  "n": "Ginevra",
+  "from": "Zürich HB",
+  "to": "Lugano, Via Ginevra",
+  "id": "8588108",
+  "dur": "02:03:00",
+  "top3": "Lugano, Via Ginevra"
+ },
+ {
+  "n": "Genève",
+  "from": "Zürich HB",
+  "to": "Genève",
+  "id": "8501008",
+  "dur": "04:41:00",
+  "top3": "Genève | Genève, Bel-Air | Genève, gare Cornavin"
+ },
+ {
+  "n": "Genève aéroport",
+  "from": "Zürich HB",
+  "to": "Genève-Aéroport",
+  "id": "8501026",
+  "dur": "04:49:00",
+  "top3": "Genève-Aéroport | Genève-Aéroport, Terminal | Genève-Aéroport, gare-Arena"
+ },
+ {
+  "n": "Geneva Airport",
+  "from": "Zürich HB",
+  "to": "Genève-Aéroport",
+  "id": "8501026",
+  "dur": "04:49:00",
+  "top3": "Genève-Aéroport | Genève, Bel-Air | Genève-Aéroport, WTC"
+ },
+ {
+  "n": "Berne",
+  "from": "Zürich HB",
+  "to": "Berneuse (Leysin)",
+  "id": "8501486",
+  "dur": "06:38:00",
+  "top3": "Berneuse (Leysin) | Bernex, P+R | Bernex, Luchepelet"
+ },
+ {
+  "n": "Berna",
+  "from": "Zürich HB",
+  "to": "Bernau (Schw), Weierle Strasse",
+  "id": "1100112",
+  "dur": "02:04:00",
+  "top3": "Bernau (Schw), Weierle Strasse | Bernau (Schw), Dorf | Menzingen,Institut/Bernardapl."
+ },
+ {
+  "n": "Bern",
+  "from": "Zürich HB",
+  "to": "Bern",
+  "id": "8507000",
+  "dur": "01:02:00",
+  "top3": "Bern | Bern, Bahnhof | Bern, Hirschengraben"
+ },
+ {
+  "n": "Basle",
+  "from": "Zürich HB",
+  "to": "Olten, Baslerstrasse",
+  "id": "8578039",
+  "dur": "00:53:00",
+  "top3": "Olten, Baslerstrasse | Oftringen, Baslerstrasse | Zürich, Baslerstrasse"
+ },
+ {
+  "n": "Bâle",
+  "from": "Zürich HB",
+  "to": "Balerna",
+  "id": "8505306",
+  "dur": "02:31:00",
+  "top3": "Balerna | Balerna, Piazza | Balerna, Bellavista (FFS)"
+ },
+ {
+  "n": "Basilea",
+  "from": "Zürich HB",
+  "to": "Lugano, Stazione/Via Basilea",
+  "id": "8511123",
+  "dur": "01:57:00",
+  "top3": "Lugano, Stazione/Via Basilea"
+ },
+ {
+  "n": "Basel",
+  "from": "Zürich HB",
+  "to": "Basel SBB",
+  "id": "8500010",
+  "dur": "01:07:00",
+  "top3": "Basel SBB | Basel, Schifflände | Basel, Bahnhof SBB"
+ },
+ {
+  "n": "Zurich",
+  "from": "Bern",
+  "to": "Zürich HB",
+  "id": "8503000",
+  "dur": "01:04:00",
+  "top3": "Zürich HB | Zürich, Kreuzplatz | Zürich, Hegibachplatz"
+ },
+ {
+  "n": "Zurigo",
+  "from": "Bern",
+  "to": "Lugano, Via Zurigo",
+  "id": "8591624",
+  "dur": "03:36:00",
+  "top3": "Lugano, Via Zurigo | Zürich HB | Zürich, Zoo"
+ },
+ {
+  "n": "Zürich",
+  "from": "Bern",
+  "to": "Zürich HB",
+  "id": "8503000",
+  "dur": "01:04:00",
+  "top3": "Zürich HB | Zürich, Kreuzplatz | Zürich, Hegibachplatz"
+ },
+ {
+  "n": "Zurich Airport",
+  "from": "Bern",
+  "to": "Zürich, Sportweg",
+  "id": "8591374",
+  "dur": "01:24:00",
+  "top3": "Zürich, Sportweg | Zürich, Am Börtli | Zürich HB"
+ },
+ {
+  "n": "Zürich Flughafen",
+  "from": "Bern",
+  "to": "Zürich Flughafen, Bahnhof",
+  "id": "8573205",
+  "dur": "02:08:00",
+  "top3": "Zürich Flughafen | Zürich Flughafen, Bahnhof | Zürich Flughafen, Fracht"
+ },
+ {
+  "n": "Sion",
+  "from": "Zürich HB",
+  "to": "Sion",
+  "id": "8501506",
+  "dur": "05:17:00",
+  "top3": "Sion | Sion, poste/gare | Sion, Sacré Coeur"
+ },
+ {
+  "n": "Sitten",
+  "from": "Zürich HB",
+  "to": "Turgi, Sitten",
+  "id": "8578673",
+  "dur": "00:27:00",
+  "top3": "Turgi, Sitten | Amden, Stocksitten | Sitterdorf"
+ },
+ {
+  "n": "Neuchâtel",
+  "from": "Zürich HB",
+  "to": "Neuchâtel",
+  "id": "8504221",
+  "dur": "04:26:00",
+  "top3": "Neuchâtel | Neuchâtel, Place Pury | Neuchâtel, St-Honoré"
+ },
+ {
+  "n": "Neuchatel",
+  "from": "Zürich HB",
+  "to": "Neuchâtel",
+  "id": "8504221",
+  "dur": "04:26:00",
+  "top3": "Neuchâtel | Neuchâtel, Place Pury | Neuchâtel, St-Honoré"
+ },
+ {
+  "n": "Neuenburg",
+  "from": "Zürich HB",
+  "to": "Neuenburg(Baden)",
+  "id": "8030446",
+  "dur": "05:07:00",
+  "top3": "Neuenburg(Baden) | Neuenburg (D), Sägeweg | Neuenburg (D), Steinenstadt"
+ },
+ {
+  "n": "Biel",
+  "from": "Zürich HB",
+  "to": "Biel/Bienne, Bahnhof/Gare",
+  "id": "8576391",
+  "dur": "02:06:00",
+  "top3": "Biel/Bienne | Biel/Bienne, Bahnhof/Gare | Biel/Bienne, Zentralplatz"
+ },
+ {
+  "n": "Bienne",
+  "from": "Zürich HB",
+  "to": "Biel/Bienne, Bahnhof/Gare",
+  "id": "8576391",
+  "dur": "02:06:00",
+  "top3": "Biel/Bienne | Biel/Bienne, Bahnhof/Gare | Biel/Bienne, Zentralplatz"
+ },
+ {
+  "n": "Biel/Bienne",
+  "from": "Zürich HB",
+  "to": "Biel/Bienne, Bahnhof/Gare",
+  "id": "8576391",
+  "dur": "02:06:00",
+  "top3": "Biel/Bienne | Biel/Bienne, Bahnhof/Gare | Biel/Bienne, Zentralplatz"
+ },
+ {
+  "n": "Fribourg",
+  "from": "Zürich HB",
+  "to": "Fribourg/Freiburg, gare rout.",
+  "id": "8504881",
+  "dur": "02:08:00",
+  "top3": "Fribourg/Freiburg | Fribourg/Freiburg, Pl. Gare | Fribourg, St-Pierre"
+ },
+ {
+  "n": "Freiburg",
+  "from": "Zürich HB",
+  "to": "Fribourg/Freiburg, gare rout.",
+  "id": "8504881",
+  "dur": "02:08:00",
+  "top3": "Fribourg/Freiburg | Freiburg(Breisgau) Hbf | Fribourg/Freiburg, Pl. Gare"
+ },
+ {
+  "n": "Chur",
+  "from": "Zürich HB",
+  "to": "Chur",
+  "id": "8509000",
+  "dur": "01:25:00",
+  "top3": "Chur | Churwalden (Talstation) | Chur, Bahnhofplatz"
+ },
+ {
+  "n": "Coire",
+  "from": "Zürich HB",
+  "to": "Commeire",
+  "id": "8501530",
+  "dur": "16:11:00",
+  "top3": "Commeire"
+ },
+ {
+  "n": "Coira",
+  "from": "Zürich HB",
+  "to": "Coira, Chur",
+  "id": null,
+  "dur": "01:30:00",
+  "top3": ""
+ },
+ {
+  "n": "Solothurn",
+  "from": "Zürich HB",
+  "to": "Solothurn, Hauptbahnhof",
+  "id": "8572373",
+  "dur": "02:34:00",
+  "top3": "Solothurn | Solothurn, Hauptbahnhof | Solothurn West"
+ },
+ {
+  "n": "Soleure",
+  "from": "Zürich HB",
+  "to": "Moutier, Rue de Soleure",
+  "id": "8576481",
+  "dur": "05:55:00",
+  "top3": "Moutier, Rue de Soleure"
+ },
+ {
+  "n": "Soletta",
+  "from": "Zürich HB",
+  "to": "Chur, Boletta",
+  "id": "8595001",
+  "dur": "01:39:00",
+  "top3": "Chur, Boletta"
+ },
+ {
+  "n": "St. Gallen",
+  "from": "Zürich HB",
+  "to": "St. Gallen",
+  "id": "8506302",
+  "dur": "01:10:00",
+  "top3": "St. Gallen | St. Gallen, Bahnhof | St. Gallen, Marktplatz Bohl"
+ },
+ {
+  "n": "St Gallen",
+  "from": "Zürich HB",
+  "to": "St. Gallen",
+  "id": "8506302",
+  "dur": "01:10:00",
+  "top3": "St. Gallen | St. Gallen, Bahnhof | St. Gallen, Marktplatz Bohl"
+ },
+ {
+  "n": "Saint-Gall",
+  "from": "Zürich HB",
+  "to": "St. Gallen",
+  "id": "8506302",
+  "dur": "01:10:00",
+  "top3": "St. Gallen | St. Gallen, Bahnhof | St. Gallen, Marktplatz Bohl"
+ },
+ {
+  "n": "San Gallo",
+  "from": "Zürich HB",
+  "to": "St. Gallen",
+  "id": "8506302",
+  "dur": "01:10:00",
+  "top3": "St. Gallen | Cagiallo, San Matteo | St. Gallen, Saturn"
+ },
+ {
+  "n": "St Gall",
+  "from": "Zürich HB",
+  "to": "St. Gallen",
+  "id": "8506302",
+  "dur": "01:10:00",
+  "top3": "St. Gallen | St. Gallen, Bahnhof | St. Gallen, Marktplatz Bohl"
+ },
+ {
+  "n": "Lugano",
+  "from": "Zürich HB",
+  "to": "Lugano",
+  "id": "8505300",
+  "dur": "01:53:00",
+  "top3": "Lugano | Lugano, Centro | Lugano, ai Frati"
+ },
+ {
+  "n": "Bellinzona",
+  "from": "Zürich HB",
+  "to": "Bellinzona",
+  "id": "8505213",
+  "dur": "01:37:00",
+  "top3": "Bellinzona | Bellinzona, Stazione | Bellinzona, Via Pellandini"
+ },
+ {
+  "n": "Bellenz",
+  "from": "Zürich HB",
+  "to": "Bellach",
+  "id": "8500205",
+  "dur": "03:20:00",
+  "top3": "Bellach | Belp | Bellenaves"
+ },
+ {
+  "n": "Locarno",
+  "from": "Zürich HB",
+  "to": "Locarno",
+  "id": "8505400",
+  "dur": "03:22:00",
+  "top3": "Locarno | Locarno, Debarcadero | Locarno, Centro"
+ },
+ {
+  "n": "Schaffhausen",
+  "from": "Zürich HB",
+  "to": "Schaffhausen",
+  "id": "8503424",
+  "dur": "00:56:00",
+  "top3": "Schaffhausen | Schaffhausen, Bahnhof | Schaffhausen, Schützenhaus"
+ },
+ {
+  "n": "Schaffhouse",
+  "from": "Zürich HB",
+  "to": "Schaffhausen",
+  "id": "8503424",
+  "dur": "00:56:00",
+  "top3": "Schaffhausen | Schaffhausen, CMC | Schaffhausen, Riet"
+ },
+ {
+  "n": "Sciaffusa",
+  "from": "Zürich HB",
+  "to": "Sciaffusa, Schaffhausen",
+  "id": null,
+  "dur": "01:02:00",
+  "top3": ""
+ },
+ {
+  "n": "Lausanne",
+  "from": "Zürich HB",
+  "to": "Lausanne",
+  "id": "8501120",
+  "dur": "03:37:00",
+  "top3": "Lausanne | Lausanne, Bel-Air | Lausanne, Riponne-M. Béjart"
+ },
+ {
+  "n": "Losanna",
+  "from": "Zürich HB",
+  "to": "Losanna, Lausanne",
+  "id": null,
+  "dur": "03:48:00",
+  "top3": ""
+ },
+ {
+  "n": "Montreux",
+  "from": "Zürich HB",
+  "to": "Montreux",
+  "id": "8501300",
+  "dur": "04:19:00",
+  "top3": "Montreux | Montreux, casino | Montreux, Vernex"
+ },
+ {
+  "n": "Interlaken",
+  "from": "Zürich HB",
+  "to": "Interlaken Ost",
+  "id": "8507492",
+  "dur": "05:16:00",
+  "top3": "Interlaken Ost | Interlaken West, Bahnhof | Interlaken West"
+ },
+ {
+  "n": "Zermatt",
+  "from": "Zürich HB",
+  "to": "Zermatt",
+  "id": "8501689",
+  "dur": "06:15:00",
+  "top3": "Zermatt | Zermatt Schwarzsee | Zermatt (Matterhorn Talstat.)"
+ },
+ {
+  "n": "Brig",
+  "from": "Zürich HB",
+  "to": "Brig",
+  "id": "8501609",
+  "dur": "06:00:00",
+  "top3": "Brig | Brig, Bahnhof | Brig Bahnhofplatz"
+ },
+ {
+  "n": "Brigue",
+  "from": "Zürich HB",
+  "to": "Brig",
+  "id": "8501609",
+  "dur": "06:00:00",
+  "top3": "Brig | Brig, Biela | Brig, Weri"
+ },
+ {
+  "n": "Briga",
+  "from": "Zürich HB",
+  "to": "Le Solliat, Chez le Brigadier",
+  "id": "8506059",
+  "dur": "05:58:00",
+  "top3": "Le Solliat, Chez le Brigadier | Brig | Brig, Biela"
+ },
+ {
+  "n": "Visp",
+  "from": "Zürich HB",
+  "to": "Visp",
+  "id": "8501605",
+  "dur": "05:48:00",
+  "top3": "Visp | Visperterminen (Talstation) | Visp, Bahnhof Süd"
+ },
+ {
+  "n": "Viège",
+  "from": "Zürich HB",
+  "to": "Vienne",
+  "id": "8772258",
+  "dur": "08:36:00",
+  "top3": "Vienne"
+ },
+ {
+  "n": "Thun",
+  "from": "Zürich HB",
+  "to": "Thun, Bahnhof",
+  "id": "8507180",
+  "dur": "01:46:00",
+  "top3": "Thun | Thun, Bahnhof | Thun, Postbrücke"
+ },
+ {
+  "n": "Thoune",
+  "from": "Zürich HB",
+  "to": "Thoune, Thun",
+  "id": null,
+  "dur": "01:46:00",
+  "top3": ""
+ },
+ {
+  "n": "Zug",
+  "from": "Zürich HB",
+  "to": "Zug",
+  "id": "8502204",
+  "dur": "00:35:00",
+  "top3": "Zug | Zug, Metalli/Bahnhof | Zug, Postplatz"
+ },
+ {
+  "n": "Zoug",
+  "from": "Zürich HB",
+  "to": "Zoug, Zug",
+  "id": null,
+  "dur": "00:47:00",
+  "top3": ""
+ },
+ {
+  "n": "Zugo",
+  "from": "Zürich HB",
+  "to": "Zug",
+  "id": "8502204",
+  "dur": "00:35:00",
+  "top3": "Zug | Zug, V-Zug"
+ },
+ {
+  "n": "Davos",
+  "from": "Zürich HB",
+  "to": "Davos Glaris, Bahnhof",
+  "id": "8574835",
+  "dur": "06:38:00",
+  "top3": "Davos Glaris (Talst.Jatzmeder) | Davos Platz | Davos Dorf, Bahnhof"
+ },
+ {
+  "n": "St. Moritz",
+  "from": "Zürich HB",
+  "to": "St. Moritz",
+  "id": "8509253",
+  "dur": "06:49:00",
+  "top3": "St. Moritz | St. Moritz Suvretta | St. Moritz, Bahnhof"
+ },
+ {
+  "n": "Saint-Moritz",
+  "from": "Zürich HB",
+  "to": "St. Moritz",
+  "id": "8509253",
+  "dur": "06:49:00",
+  "top3": "St. Moritz | St. Moritz Suvretta | St. Moritz, Bahnhof"
+ },
+ {
+  "n": "San Murezzan",
+  "from": "Zürich HB",
+  "to": "San Murezzan, St. Moritz",
+  "id": null,
+  "dur": "06:58:00",
+  "top3": ""
+ },
+ {
+  "n": "Delémont",
+  "from": "Zürich HB",
+  "to": "Delémont",
+  "id": "8500109",
+  "dur": "03:16:00",
+  "top3": "Delémont | Delémont, gare | Delémont, ch. du Puits"
+ },
+ {
+  "n": "Delsberg",
+  "from": "Zürich HB",
+  "to": "Laufen, Delsbergerstrasse",
+  "id": "8579511",
+  "dur": "02:18:00",
+  "top3": "Laufen, Delsbergerstrasse | Adelsberg | Felsberg"
+ },
+ {
+  "n": "Martigny",
+  "from": "Zürich HB",
+  "to": "Martigny",
+  "id": "8501500",
+  "dur": "05:02:00",
+  "top3": "Martigny | Martigny, gare | Martigny-Croix"
+ },
+ {
+  "n": "Martinach",
+  "from": "Zürich HB",
+  "to": "Martinet",
+  "id": "8500943",
+  "dur": "06:31:00",
+  "top3": "Martinet | Martina, cunfin | Martigny"
+ },
+ {
+  "n": "Sierre",
+  "from": "Zürich HB",
+  "to": "Sierre/Siders",
+  "id": "8501509",
+  "dur": "05:28:00",
+  "top3": "Sierre/Siders | Sierre/Siders, gare routière | Sierre, Chemin des Pins"
+ },
+ {
+  "n": "Siders",
+  "from": "Zürich HB",
+  "to": "Sierre/Siders",
+  "id": "8501509",
+  "dur": "05:28:00",
+  "top3": "Sierre/Siders | Sierre/Siders, gare routière | Sierre/Siders,Place de la gare"
+ },
+ {
+  "n": "Vevey",
+  "from": "Zürich HB",
+  "to": "Vevey",
+  "id": "8501200",
+  "dur": "04:10:00",
+  "top3": "Vevey | Vevey, gare | Vevey, Ronjat"
+ },
+ {
+  "n": "Vivis",
+  "from": "Zürich HB",
+  "to": "Visp",
+  "id": "8501605",
+  "dur": "05:48:00",
+  "top3": "Visp"
+ },
+ {
+  "n": "Milan",
+  "from": "Zürich HB",
+  "to": "Milano Centrale",
+  "id": "8301700",
+  "dur": "03:12:00",
+  "top3": "Milano Centrale | Nidau, Milanweg/Chemin Milan | Milano Greco Pirelli"
+ },
+ {
+  "n": "Mailand",
+  "from": "Zürich HB",
+  "to": "Leutkirch, Mailand Kirche",
+  "id": "1106881",
+  "dur": "-",
+  "top3": "Leutkirch, Mailand Kirche | Magland"
+ },
+ {
+  "n": "Munich",
+  "from": "Zürich HB",
+  "to": "NONE",
+  "dur": "-",
+  "top3": ""
+ },
+ {
+  "n": "München",
+  "from": "Zürich HB",
+  "to": "Münchenbuchsee",
+  "id": "8504411",
+  "dur": "01:38:00",
+  "top3": "Münchenbuchsee | Münchenstein, Schaulager | Münchenstein"
+ }
+]
