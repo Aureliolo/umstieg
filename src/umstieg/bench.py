@@ -8,7 +8,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from umstieg.agent import Answer, Provider, RunFailed, price_of, run, usage_cost
+import sentry_sdk
+from sentry_sdk.consts import OP, SPANDATA
+
+from umstieg.agent import Answer, Provider, RunFailed, own_trace, price_of, run, usage_cost
 
 JUDGE_MODEL = "claude-haiku-5-5"
 QUESTIONS = Path(__file__).resolve().parents[2] / "data" / "questions.json"
@@ -41,15 +44,30 @@ class Grade:
 
 def make_judge(client: Any) -> Judge:  # noqa: ANN401
     def judge(question: str, resolved: str, answer: str) -> Verdict:
-        reply = client.messages.create(
-            model=JUDGE_MODEL,
-            max_tokens=200,
-            messages=[
-                {"role": "user", "content": JUDGE_PROMPT.format(question=question, resolved=resolved, answer=answer)},
-            ],
-            output_config={"effort": "low"},
-            thinking={"type": "disabled"},
-        )
+        with (
+            own_trace(None),
+            sentry_sdk.start_span(
+                name="invoke_agent judge",
+                attributes={
+                    "sentry.op": OP.GEN_AI_INVOKE_AGENT,
+                    SPANDATA.GEN_AI_OPERATION_NAME: "invoke_agent",
+                    SPANDATA.GEN_AI_AGENT_NAME: "judge",
+                    SPANDATA.GEN_AI_REQUEST_MODEL: JUDGE_MODEL,
+                },
+            ),
+        ):
+            reply = client.messages.create(
+                model=JUDGE_MODEL,
+                max_tokens=200,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": JUDGE_PROMPT.format(question=question, resolved=resolved, answer=answer),
+                    },
+                ],
+                output_config={"effort": "low"},
+                thinking={"type": "disabled"},
+            )
         words = " ".join(b.text for b in reply.content if b.type == "text").strip()
         verdict, _, reason = words.partition(":")
         cost = usage_cost(price_of(JUDGE_MODEL), reply.usage)

@@ -2,8 +2,10 @@
 
 import json
 import os
+import uuid
+from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Any, Protocol, cast
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 import anthropic
 import openai
@@ -12,6 +14,9 @@ from sentry_sdk.consts import OP, SPANDATA
 
 from umstieg.guard import CallRecord, is_renamed, mismatch_error, report_mismatch, station_matches
 from umstieg.search import TOOL_DESCRIPTION, TOOL_NAME, TOOL_SCHEMA, search_connections
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 SYSTEM = (
     "You are a Swiss train travel assistant. Use search_connections to answer. Reply briefly in the user's language. "
@@ -221,6 +226,18 @@ class RunFailed(Exception):  # noqa: N818
         self.answer = answer
 
 
+@contextmanager
+def own_trace(conversation: str | None) -> Generator[None]:
+    """Start a fresh trace so one run is one trace. Only resets the trace id: the caller makes the spans."""
+    sentry_sdk.new_trace()
+    if conversation:
+        sentry_sdk.get_current_scope().set_conversation_id(conversation)
+    try:
+        yield
+    finally:
+        sentry_sdk.get_current_scope().remove_conversation_id()
+
+
 def run(  # noqa: PLR0913
     provider: Provider,
     model: str,
@@ -234,14 +251,20 @@ def run(  # noqa: PLR0913
     spent = 0.0
     records: list[CallRecord] = []
     text = ""
-    with sentry_sdk.start_span(
-        name="invoke_agent umstieg",
-        attributes={
-            "sentry.op": OP.GEN_AI_INVOKE_AGENT,
-            SPANDATA.GEN_AI_OPERATION_NAME: "invoke_agent",
-            SPANDATA.GEN_AI_AGENT_NAME: "umstieg",
-            SPANDATA.GEN_AI_REQUEST_MODEL: model,
-        },
+    conversation = (
+        f"{question_id or 'ask'}-{'on' if guard else 'off'}-{model.rsplit('/', 1)[-1]}-{uuid.uuid4().hex[:8]}"
+    )
+    with (
+        own_trace(conversation),
+        sentry_sdk.start_span(
+            name="invoke_agent umstieg",
+            attributes={
+                "sentry.op": OP.GEN_AI_INVOKE_AGENT,
+                SPANDATA.GEN_AI_OPERATION_NAME: "invoke_agent",
+                SPANDATA.GEN_AI_AGENT_NAME: "umstieg",
+                SPANDATA.GEN_AI_REQUEST_MODEL: model,
+            },
+        ),
     ):
         for _ in range(MAX_TURNS):
             if spent > max_usd:

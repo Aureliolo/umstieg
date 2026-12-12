@@ -300,3 +300,58 @@ def test_renamed_is_on_the_span_and_the_call_record_and_counted_in_the_table(see
         "runs": [{"model": "m", "grade": "right", "calls": [asdict(c) for c in answer.calls]}],
     }
     assert table(report).splitlines()[1].split() == ["m", "1", "0", "0", "0", "0", "1"]
+
+
+def mock_claude(content: list[dict[str, Any]]) -> anthropic.Anthropic:
+    body = {
+        "id": "msg_1",
+        "type": "message",
+        "role": "assistant",
+        "model": HAIKU,
+        "stop_reason": "end_turn" if content[0]["type"] == "text" else "tool_use",
+        "stop_sequence": None,
+        "content": content,
+        "usage": {"input_tokens": 100, "output_tokens": 10},
+    }
+    http = httpx2.Client(transport=httpx2.MockTransport(lambda _: httpx2.Response(200, json=body)))
+    return anthropic.Anthropic(api_key="x", http_client=http)
+
+
+def test_each_run_is_its_own_trace_and_conversation_and_the_judge_is_apart(seen: type[Capture]) -> None:
+    def factory(model: str, question: str) -> Provider:
+        return AnthropicProvider(mock_claude([{"type": "text", "text": "Fahrt."}]), model, question)
+
+    run_bench(
+        [HAIKU],
+        [QUESTION, {**QUESTION, "id": "q2"}],
+        guard=False,
+        max_usd=5.0,
+        factory=factory,
+        judge=make_judge(mock_claude([{"type": "text", "text": "no: silent"}])),
+    )
+    sentry_sdk.flush()
+
+    agents = [s for s in seen.spans if s["name"] == "invoke_agent umstieg"]
+    assert len({s["trace_id"] for s in agents}) == len(agents) > 1
+    conversations: list[str] = []
+    for agent in agents:
+        run_spans = [s for s in seen.spans if s["trace_id"] == agent["trace_id"]]
+        gen_ai = [s for s in run_spans if s["attributes"]["sentry.op"]["value"].startswith("gen_ai.")]
+        assert len(gen_ai) > 1
+        ids = {s["attributes"]["gen_ai.conversation.id"]["value"] for s in gen_ai}
+        assert len(ids) == 1
+        conversations.append(ids.pop())
+    assert conversations[0] != conversations[1]
+    assert conversations[0].startswith("q-off-claude-haiku-5-5-")
+    # The fake provider never calls a tool, so the bench does not ask the judge: call it directly.
+    verdict = make_judge(mock_claude([{"type": "text", "text": "yes: warned"}]))("q", "Sitten", "a")
+    sentry_sdk.flush()
+    judge_root = next(s for s in seen.spans if s["name"] == "invoke_agent judge")
+    assert judge_root["trace_id"] not in {a["trace_id"] for a in agents}
+    assert judge_root["attributes"]["gen_ai.agent.name"]["value"] == "judge"
+    chat = next(s for s in seen.spans if s["trace_id"] == judge_root["trace_id"] and s["name"].startswith("chat"))
+    assert chat["parent_span_id"] == judge_root["span_id"]
+    assert not [
+        s for s in seen.spans if s["trace_id"] == judge_root["trace_id"] and "gen_ai.conversation.id" in s["attributes"]
+    ]
+    assert verdict.warns is True
