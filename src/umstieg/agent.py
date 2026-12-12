@@ -10,7 +10,7 @@ import openai
 import sentry_sdk
 from sentry_sdk.consts import OP, SPANDATA
 
-from umstieg.guard import CallRecord, mismatch_error, report_mismatch, station_matches
+from umstieg.guard import CallRecord, is_renamed, mismatch_error, report_mismatch, station_matches
 from umstieg.search import TOOL_DESCRIPTION, TOOL_NAME, TOOL_SCHEMA, search_connections
 
 SYSTEM = (
@@ -25,6 +25,11 @@ PRICES = {"haiku": (0.10, 0.50), "sonnet": (2.0, 10.0), "opus": (4.0, 20.0)}
 CACHE_READ, CACHE_WRITE = 0.1, 1.25
 # The SDKs retry 408, 409, 429 and 5xx (so 502 and 503) with backoff.
 RETRIES = 4
+
+
+class EmptyReplyError(Exception):
+    def __init__(self) -> None:
+        super().__init__("empty reply from provider")
 
 
 @dataclass(frozen=True)
@@ -119,17 +124,22 @@ class OpenRouterProvider:
         ]
 
     def turn(self) -> Turn:
-        reply = self._client.chat.completions.create(
-            model=self._model,
-            max_tokens=3000,
-            messages=self._messages,
-            tools=[
-                {
-                    "type": "function",
-                    "function": {"name": TOOL_NAME, "description": TOOL_DESCRIPTION, "parameters": TOOL_SCHEMA},
-                },
-            ],
-        )
+        for _ in range(RETRIES + 1):
+            reply = self._client.chat.completions.create(
+                model=self._model,
+                max_tokens=3000,
+                messages=self._messages,
+                tools=[
+                    {
+                        "type": "function",
+                        "function": {"name": TOOL_NAME, "description": TOOL_DESCRIPTION, "parameters": TOOL_SCHEMA},
+                    },
+                ],
+            )
+            if reply.choices:
+                break
+        else:
+            raise EmptyReplyError
         message = reply.choices[0].message
         self._messages.append(message.model_dump(include={"role", "content", "tool_calls"}, exclude_none=True))
         calls = [_openrouter_call(c.id, c.function.arguments) for c in message.tool_calls or [] if c.type == "function"]
@@ -166,7 +176,7 @@ def make_provider(model: str, question: str) -> Provider:
 
 
 def _execute(  # noqa: PLR0913
-    call: ToolCall, *, live: bool, guard: bool, model: str, question_id: str, records: list[CallRecord]
+    call: ToolCall, *, live: bool, guard: bool, model: str, question_id: str, question: str, records: list[CallRecord]
 ) -> str:
     if call.error:
         return json.dumps({"error": call.error})
@@ -179,6 +189,8 @@ def _execute(  # noqa: PLR0913
             "umstieg.asked": call.destination,
         },
     ) as span:
+        renamed = is_renamed(question, call.destination)
+        span.set_attribute("umstieg.renamed", renamed)
         result = search_connections(call.origin, call.destination, live=live)
         blocked = (
             guard
@@ -187,7 +199,9 @@ def _execute(  # noqa: PLR0913
             and not station_matches(call.destination, result.resolved, result.resolved_id)
         )
         span.set_attribute("umstieg.guard", "blocked" if blocked else "on" if guard else "off")
-        records.append(CallRecord(call.destination, result.resolved, result.resolved_id, result.foreign, blocked))
+        records.append(
+            CallRecord(call.destination, result.resolved, result.resolved_id, result.foreign, blocked, renamed)
+        )
         span.set_attribute("umstieg.miss", result.miss)
         if result.resolved is not None and result.resolved_id is not None:
             span.set_attribute("umstieg.resolved", result.resolved)
@@ -215,6 +229,7 @@ def run(  # noqa: PLR0913
     max_usd: float,
     guard: bool = False,
     question_id: str = "",
+    question: str = "",
 ) -> Answer:
     spent = 0.0
     records: list[CallRecord] = []
@@ -243,7 +258,15 @@ def run(  # noqa: PLR0913
                 [
                     (
                         call,
-                        _execute(call, live=live, guard=guard, model=model, question_id=question_id, records=records),
+                        _execute(
+                            call,
+                            live=live,
+                            guard=guard,
+                            model=model,
+                            question_id=question_id,
+                            question=question,
+                            records=records,
+                        ),
                     )
                     for call in turn.calls
                 ],

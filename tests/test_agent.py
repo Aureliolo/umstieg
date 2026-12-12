@@ -10,7 +10,7 @@ import pytest
 import sentry_sdk
 from sentry_sdk.transport import Transport
 
-from umstieg.agent import Answer, AnthropicProvider, OpenRouterProvider, make_provider, run
+from umstieg.agent import RETRIES, Answer, AnthropicProvider, OpenRouterProvider, RunFailed, make_provider, run
 from umstieg.cli import main
 from umstieg.search import search_connections
 
@@ -154,8 +154,8 @@ def test_cli_routes_ask_to_run_and_inits_sentry_only_with_a_dsn(monkeypatch: pyt
 
     monkeypatch.setattr("umstieg.cli.make_provider", fake_provider)
 
-    def fake_run(provider: object, model: str, *, live: bool, max_usd: float) -> Answer:
-        calls.update(provider=provider, model=model, live=live, max_usd=max_usd)
+    def fake_run(provider: object, model: str, *, live: bool, max_usd: float, question: str) -> Answer:
+        calls.update(provider=provider, model=model, live=live, max_usd=max_usd, question=question)
         return Answer("hi", 0.0)
 
     monkeypatch.setattr("umstieg.cli.run", fake_run)
@@ -163,7 +163,7 @@ def test_cli_routes_ask_to_run_and_inits_sentry_only_with_a_dsn(monkeypatch: pyt
     monkeypatch.setattr("sys.argv", ["umstieg", "ask", "q?", "--model", "m"])
     monkeypatch.delenv("SENTRY_DSN", raising=False)
     main()
-    assert calls == {"provider": ("m", "q?"), "model": "m", "live": False, "max_usd": 0.05}
+    assert calls == {"provider": ("m", "q?"), "model": "m", "live": False, "max_usd": 0.05, "question": "q?"}
     monkeypatch.setenv("SENTRY_DSN", "http://k@localhost/1")
     main()
     assert calls["init"]["dsn"] == "http://k@localhost/1"
@@ -213,7 +213,7 @@ def test_real_sdks_give_one_trace_with_chat_and_tool_spans(spans: list[dict[str,
 def test_claude_run_traces_the_wrong_station(spans: list[dict[str, Any]]) -> None:
     client = FakeAnthropic([claude_reply([tool_use("Neuenburg")]), claude_reply([text("Fahrt nach Neuenburg.")])])
     provider = AnthropicProvider(cast("anthropic.Anthropic", client), "claude-haiku-5-5", "Zug nach Neuenburg?")
-    answer = run(provider, "claude-haiku-5-5", live=False, max_usd=0.05)
+    answer = run(provider, "claude-haiku-5-5", live=False, max_usd=0.05, question="Zug nach Neuenburg?")
     sentry_sdk.flush()
 
     assert answer.text == "Fahrt nach Neuenburg."
@@ -228,6 +228,7 @@ def test_claude_run_traces_the_wrong_station(spans: list[dict[str, Any]]) -> Non
         "umstieg.resolved_id": "8030446",
         "umstieg.foreign": True,
         "umstieg.guard": "off",
+        "umstieg.renamed": False,
     }
     assert tool["sentry.op"]["value"] == "gen_ai.execute_tool"
     assert by_name["invoke_agent umstieg"]["sentry.op"]["value"] == "gen_ai.invoke_agent"
@@ -328,3 +329,35 @@ def test_make_provider_routes_by_model_id(monkeypatch: pytest.MonkeyPatch) -> No
     assert isinstance(make_provider("vendor/model:free", "q"), OpenRouterProvider)
     with pytest.raises(ValueError, match=":free"):
         make_provider("vendor/model", "q")
+
+
+def _empty_reply_client(replies: list[SimpleNamespace]) -> tuple[Any, list[int]]:
+    attempts: list[int] = []
+
+    def create(**_: Any) -> SimpleNamespace:  # noqa: ANN401
+        attempts.append(1)
+        return replies.pop(0) if replies else SimpleNamespace(choices=None)
+
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))), attempts
+
+
+def test_an_empty_reply_is_retried_then_answered() -> None:
+    message = SimpleNamespace(content="Hi.", tool_calls=None)
+    message.model_dump = lambda **_: {"role": "assistant", "content": "Hi."}  # pyright: ignore[reportUnknownLambdaType]  # fake method
+    client, attempts = _empty_reply_client(
+        [SimpleNamespace(choices=None), SimpleNamespace(choices=[SimpleNamespace(message=message)])]
+    )
+    provider = OpenRouterProvider(cast("openai.OpenAI", client), "x/y:free", "q")
+
+    assert run(provider, "x/y:free", live=False, max_usd=0.0).text == "Hi."
+    assert len(attempts) == len(["bad", "good"])
+
+
+def test_an_always_empty_reply_fails_after_the_retries() -> None:
+    client, attempts = _empty_reply_client([])
+    provider = OpenRouterProvider(cast("openai.OpenAI", client), "x/y:free", "q")
+
+    with pytest.raises(RunFailed) as failed:
+        run(provider, "x/y:free", live=False, max_usd=0.0)
+    assert str(failed.value.__cause__) == "empty reply from provider"
+    assert len(attempts) == RETRIES + 1

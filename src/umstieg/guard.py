@@ -22,6 +22,7 @@ class CallRecord:
     resolved_id: str | None
     foreign: bool | None
     blocked: bool
+    renamed: bool = False
 
 
 def station_matches(asked: str, resolved: str, resolved_id: str) -> bool:
@@ -30,6 +31,12 @@ def station_matches(asked: str, resolved: str, resolved_id: str) -> bool:
     if not want or not re.match(re.escape(want) + r"\b", _words(resolved)):
         return False
     return resolved_id.startswith(SWISS_UIC_PREFIX) or want.split()[0] in FOREIGN_DESTINATIONS
+
+
+def is_renamed(question: str, asked: str) -> bool:
+    """Report whether the asked name, folded, is missing from the question as whole words."""
+    want = _words(asked)
+    return not want or not re.search(rf"\b{re.escape(want)}\b", _words(question))
 
 
 def mismatch_error(asked: str, resolved: str) -> str:

@@ -43,7 +43,13 @@ def main() -> None:
         print(table(report))  # noqa: T201
         sentry_sdk.flush()
         return
-    answer = run(make_provider(args.model, args.question), args.model, live=args.live, max_usd=args.max_usd)
+    answer = run(
+        make_provider(args.model, args.question),
+        args.model,
+        live=args.live,
+        max_usd=args.max_usd,
+        question=args.question,
+    )
     print(answer.text)  # noqa: T201
     if answer.stopped:
         print(f"[stopped: {answer.stopped}, spent USD {answer.cost_usd:.4f}]")  # noqa: T201

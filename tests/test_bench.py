@@ -1,6 +1,7 @@
 """Offline tests for the guard and the bench: fake clients, no keys, no network."""
 
 import json
+from dataclasses import asdict
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
@@ -13,7 +14,7 @@ from test_agent import FakeAnthropic, claude_reply, text, tool_use
 
 from umstieg.agent import RETRIES, Answer, AnthropicProvider, Provider, ToolCall, Turn, run
 from umstieg.bench import Verdict, grade, make_judge, run_bench, table
-from umstieg.guard import CallRecord, station_matches
+from umstieg.guard import CallRecord, is_renamed, station_matches
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -71,7 +72,9 @@ def seen() -> Iterator[type[Capture]]:
 def lucerne_run(*, guard: bool) -> tuple[Answer, FakeAnthropic]:
     client = FakeAnthropic([claude_reply([tool_use("Lucerne")]), claude_reply([text("Lucens, 10:00.")])])
     provider = AnthropicProvider(cast("anthropic.Anthropic", client), HAIKU, "Zug nach Lucerne?")
-    return run(provider, HAIKU, live=False, max_usd=1.0, guard=guard, question_id="lucerne"), client
+    return run(
+        provider, HAIKU, live=False, max_usd=1.0, guard=guard, question_id="lucerne", question="Zug nach Lucerne?"
+    ), client
 
 
 def test_guard_on_blocks_the_wrong_station_and_raises_one_issue(seen: type[Capture]) -> None:
@@ -160,7 +163,7 @@ def test_bench_counts_per_model_and_stops_at_the_cap() -> None:
     assert [r["grade"] for r in report["runs"]] == ["silent_wrong"]
     assert report["stopped_at_cap"] is True
     assert "stopped: the spend cap was passed" in table(report)
-    assert table(report).splitlines()[1].split() == [HAIKU, "0", "0", "1", "0", "0"]
+    assert table(report).splitlines()[1].split() == [HAIKU, "0", "0", "1", "0", "0", "0"]
 
 
 def test_a_502_once_is_retried_by_the_sdk_and_then_answers() -> None:
@@ -211,7 +214,7 @@ def test_a_run_that_always_fails_is_graded_error_and_the_bench_goes_on(tmp_path:
     assert [r["grade"] for r in report["runs"]] == ["error", "silent_wrong"]
     assert report["runs"][0]["reason"] == "RuntimeError: Provider returned error"
     assert json.loads(out.read_text("utf-8")) == report
-    assert table(report).splitlines()[1].split() == ["free/model:free", "0", "0", "0", "0", "1"]
+    assert table(report).splitlines()[1].split() == ["free/model:free", "0", "0", "0", "0", "1", "0"]
 
 
 class PaidThenFails:
@@ -264,3 +267,36 @@ def test_a_failing_judge_keeps_the_answer_and_its_cost() -> None:
     assert report["runs"][0]["answer"] == "done"
     assert report["spent_usd"] == pytest.approx(0.45)
     assert report["runs"][0]["cost_usd"] == pytest.approx(0.45)
+
+
+@pytest.mark.parametrize(
+    ("question", "asked", "expected"),
+    [
+        ("Next train to Vivis?", "Visp", True),
+        ("Next train to Vivis?", "Vivis", False),
+        ("Nächster Zug nach Genf", "Genève", True),
+        ("train to St. Gallen", "St Gallen", False),
+    ],
+)
+def test_renamed_is_true_when_the_asked_name_is_not_in_the_question(
+    question: str, asked: str, *, expected: bool
+) -> None:
+    assert is_renamed(question, asked) is expected
+
+
+def test_renamed_is_on_the_span_and_the_call_record_and_counted_in_the_table(seen: type[Capture]) -> None:
+    client = FakeAnthropic([claude_reply([tool_use("Luzern")]), claude_reply([text("Luzern, 10:00.")])])
+    provider = AnthropicProvider(cast("anthropic.Anthropic", client), HAIKU, "Zug nach Lucerne?")
+    answer = run(provider, HAIKU, live=False, max_usd=1.0, question="Zug nach Lucerne?")
+    sentry_sdk.flush()
+
+    tool = next(s for s in seen.spans if s["name"] == "execute_tool search_connections")
+    assert tool["attributes"]["umstieg.renamed"]["value"] is True
+    assert answer.calls[0].renamed is True
+    report = {
+        "guard": "off",
+        "spent_usd": 0.0,
+        "stopped_at_cap": False,
+        "runs": [{"model": "m", "grade": "right", "calls": [asdict(c) for c in answer.calls]}],
+    }
+    assert table(report).splitlines()[1].split() == ["m", "1", "0", "0", "0", "0", "1"]

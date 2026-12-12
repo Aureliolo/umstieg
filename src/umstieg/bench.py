@@ -100,6 +100,7 @@ def run_bench(  # noqa: PLR0913
                 max_usd=max_usd - spent,
                 guard=guard,
                 question_id=question["id"],
+                question=question["question"],
             )
         except RunFailed as failed:
             answer = failed.answer
@@ -140,12 +141,21 @@ def _report(guard: bool, spent: float, stopped: bool, runs: list[dict[str, Any]]
     return {"guard": "on" if guard else "off", "spent_usd": spent, "stopped_at_cap": stopped, "runs": runs}
 
 
+def _final_renamed(calls: list[dict[str, Any]]) -> bool:
+    shown = [c for c in calls if c["resolved"] is not None and not c["blocked"]]
+    return bool(shown) and shown[-1]["renamed"]
+
+
 def table(report: dict[str, Any]) -> str:
     counts: dict[str, Counter[str]] = {}
     for item in report["runs"]:
         counts.setdefault(item["model"], Counter())[item["grade"]] += 1
-    rows = [f"{'model':32}" + "".join(f"{label:>14}" for label in LABELS)]
-    rows += [f"{model:32}" + "".join(f"{count[label]:>14}" for label in LABELS) for model, count in counts.items()]
+    renamed = Counter(item["model"] for item in report["runs"] if _final_renamed(item["calls"]))
+    rows = [f"{'model':32}" + "".join(f"{label:>14}" for label in (*LABELS, "renamed"))]
+    rows += [
+        f"{model:32}" + "".join(f"{count[label]:>14}" for label in LABELS) + f"{renamed[model]:>14}"
+        for model, count in counts.items()
+    ]
     unjudged = sum(count["unjudged"] for count in counts.values())
     rows.append(f"guard {report['guard']}, spent USD {report['spent_usd']:.4f}")
     if unjudged:
