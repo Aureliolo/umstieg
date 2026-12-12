@@ -395,6 +395,50 @@ def test_a_correct_retry_still_passes(spans: list[dict[str, Any]]) -> None:
     assert _guard_verdicts(spans, "Lucerne", "Luzern") == ["blocked", "on"]
 
 
+class CaptureEvents(Transport):
+    events: list[dict[str, Any]] = []  # noqa: RUF012
+
+    def capture_envelope(self, envelope: Any) -> None:  # noqa: ANN401
+        self.events.extend(item.payload.json for item in envelope.items if item.type == "event")
+
+
+def _repeat_block_run() -> FakeAnthropic:
+    CaptureEvents.events = []
+    sentry_sdk.init(dsn="http://key@localhost/1", transport=CaptureEvents)
+    client = FakeAnthropic(
+        [
+            claude_reply([tool_use("Sitten", "t0")]),
+            claude_reply([tool_use("Turgi, Sitten", "t1")]),
+            claude_reply([text("ok")]),
+        ]
+    )
+    provider = AnthropicProvider(cast("anthropic.Anthropic", client), "claude-haiku-5-5", "q")
+    run(provider, "claude-haiku-5-5", live=False, max_usd=0.05, guard=True)
+    sentry_sdk.flush()
+    sentry_sdk.get_client().close()
+    return client
+
+
+def test_a_repeat_block_error_names_the_first_request() -> None:
+    client = _repeat_block_run()
+    messages = cast("list[dict[str, Any]]", client.requests[2]["messages"])
+    blocks = [b for m in messages if isinstance(m["content"], list) for b in cast("list[dict[str, Any]]", m["content"])]
+    errors = [json.loads(b["content"])["error"] for b in blocks if b.get("type") == "tool_result"]
+    assert "Turgi, Sitten" in errors[0]
+    assert errors[1] == (
+        "'Turgi, Sitten' is the station the timetable picked for 'Sitten', and it is a different place. "
+        "Retry with the local name of 'Sitten'."
+    )
+
+
+def test_a_repeat_block_warning_joins_the_first_blocks_issue() -> None:
+    _repeat_block_run()
+    first, repeat = CaptureEvents.events
+    assert first["fingerprint"] == repeat["fingerprint"] == ["station-mismatch", "sitten"]
+    assert first["message"] == "Station mismatch: Sitten resolved to Turgi, Sitten"
+    assert repeat["message"] == "Station mismatch: Sitten resolved to Turgi, Sitten (retried as Turgi, Sitten)"
+
+
 def test_the_block_memory_is_per_run(spans: list[dict[str, Any]]) -> None:
     assert _guard_verdicts(spans, "Sitten") == ["blocked"]
     spans.clear()

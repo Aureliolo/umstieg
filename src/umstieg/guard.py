@@ -57,13 +57,24 @@ def is_renamed(question: str, asked: str) -> bool:
     return not want or not re.search(rf"\b{re.escape(want)}\b", _words(question))
 
 
-def mismatch_error(asked: str, resolved: str) -> str:
-    return f"The timetable matched '{asked}' to '{resolved}', a different place. Retry with the station's local name."
+def mismatch_error(asked: str, resolved: str, first: str | None = None) -> str:
+    """Name the first request on a repeat block, where the retry name is the refused station's own."""
+    if first is None:
+        return (
+            f"The timetable matched '{asked}' to '{resolved}', a different place. Retry with the station's local name."
+        )
+    return (
+        f"'{resolved}' is the station the timetable picked for '{first}', and it is a different place. "
+        f"Retry with the local name of '{first}'."
+    )
 
 
-def report_mismatch(asked: str, resolved: str, *, model: str, question_id: str) -> None:
+def report_mismatch(asked: str, resolved: str, *, model: str, question_id: str, first: str | None = None) -> None:
     with sentry_sdk.new_scope() as scope:
-        scope.fingerprint = ["station-mismatch", plain(asked)]
+        scope.fingerprint = ["station-mismatch", plain(first or asked)]
         scope.set_tag("model", model)
         scope.set_tag("question", question_id)
-        sentry_sdk.capture_message(f"Station mismatch: {asked} resolved to {resolved}", level="warning")
+        message = f"Station mismatch: {asked} resolved to {resolved}"
+        if first is not None:
+            message = f"Station mismatch: {first} resolved to {resolved} (retried as {asked})"
+        sentry_sdk.capture_message(message, level="warning")

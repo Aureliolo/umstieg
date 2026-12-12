@@ -196,7 +196,7 @@ def _execute(  # noqa: PLR0913
     question_id: str,
     question: str,
     records: list[CallRecord],
-    refused: set[str],
+    refused: dict[str, str],
 ) -> str:
     if call.error:
         return json.dumps({"error": call.error})
@@ -229,7 +229,7 @@ def _execute(  # noqa: PLR0913
             and result.resolved_id is not None
             and not is_exonym_of(call.destination, result.resolved, result.resolved_id)
         ):
-            refused.add(result.resolved_id)
+            refused.setdefault(result.resolved_id, call.destination)
         span.set_attribute("umstieg.guard", "blocked" if blocked else "on" if guard else "off")
         records.append(
             CallRecord(call.destination, result.resolved, result.resolved_id, result.foreign, blocked, renamed)
@@ -240,8 +240,10 @@ def _execute(  # noqa: PLR0913
             span.set_attribute("umstieg.resolved_id", result.resolved_id)
             span.set_attribute("umstieg.foreign", bool(result.foreign))
         if blocked and result.resolved is not None:
-            report_mismatch(call.destination, result.resolved, model=model, question_id=question_id)
-            return json.dumps({"error": mismatch_error(call.destination, result.resolved)}, ensure_ascii=False)
+            first = refused.get(result.resolved_id or "")
+            first = first if first != call.destination else None
+            report_mismatch(call.destination, result.resolved, model=model, question_id=question_id, first=first)
+            return json.dumps({"error": mismatch_error(call.destination, result.resolved, first)}, ensure_ascii=False)
         return json.dumps(result.payload, ensure_ascii=False)
 
 
@@ -277,7 +279,7 @@ def run(  # noqa: PLR0913
 ) -> Answer:
     spent = 0.0
     records: list[CallRecord] = []
-    refused: set[str] = set()
+    refused: dict[str, str] = {}
     text = ""
     conversation = (
         f"{question_id or 'ask'}-{'on' if guard else 'off'}-{model.rsplit('/', 1)[-1]}-{uuid.uuid4().hex[:8]}"
