@@ -33,6 +33,12 @@ def station_matches(asked: str, resolved: str, resolved_id: str) -> bool:
     return resolved_id.startswith(SWISS_UIC_PREFIX) or want.split()[0] in FOREIGN_DESTINATIONS
 
 
+def names_the_place(asked: str, resolved: str) -> bool:
+    """Report whether the asked name appears as whole words inside the resolved name, as in Sitten and Turgi, Sitten."""
+    want = _words(asked)
+    return bool(want) and re.search(rf"\b{re.escape(want)}\b", _words(resolved)) is not None
+
+
 def is_renamed(question: str, asked: str) -> bool:
     """Report whether the asked name, folded, is missing from the question as whole words."""
     want = _words(asked)

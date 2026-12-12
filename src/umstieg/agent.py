@@ -12,7 +12,14 @@ import openai
 import sentry_sdk
 from sentry_sdk.consts import OP, SPANDATA
 
-from umstieg.guard import CallRecord, is_renamed, mismatch_error, report_mismatch, station_matches
+from umstieg.guard import (
+    CallRecord,
+    is_renamed,
+    mismatch_error,
+    names_the_place,
+    report_mismatch,
+    station_matches,
+)
 from umstieg.search import TOOL_DESCRIPTION, TOOL_NAME, TOOL_SCHEMA, search_connections
 
 if TYPE_CHECKING:
@@ -206,6 +213,7 @@ def _execute(  # noqa: PLR0913
         span.set_attribute("umstieg.renamed", renamed)
         result = search_connections(call.origin, call.destination, live=live)
         # A refused id stays refused, or the model retries with the wrong station's own name and passes.
+        # Only a block containing the asked name is kept: an exonym (Milan) may retry by local name.
         blocked = (
             guard
             and result.resolved is not None
@@ -215,7 +223,7 @@ def _execute(  # noqa: PLR0913
                 or not station_matches(call.destination, result.resolved, result.resolved_id)
             )
         )
-        if blocked and result.resolved_id is not None:
+        if blocked and result.resolved_id is not None and names_the_place(call.destination, result.resolved or ""):
             refused.add(result.resolved_id)
         span.set_attribute("umstieg.guard", "blocked" if blocked else "on" if guard else "off")
         records.append(

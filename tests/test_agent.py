@@ -375,6 +375,14 @@ def test_a_blocked_station_stays_blocked_when_retried_by_its_own_name(spans: lis
     assert _guard_verdicts(spans, "Sitten", "Turgi, Sitten") == ["blocked", "blocked"]
 
 
+def test_an_exonym_block_then_the_local_name_passes(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Milan", "Milano Centrale") == ["blocked", "on"]
+
+
+def test_geneva_then_geneve_passes(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Geneva", "Genève") == ["blocked", "on"]
+
+
 def test_a_correct_retry_still_passes(spans: list[dict[str, Any]]) -> None:
     assert _guard_verdicts(spans, "Lucerne", "Luzern") == ["blocked", "on"]
 
