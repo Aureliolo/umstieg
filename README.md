@@ -17,15 +17,15 @@ Zürich HB to Lucerne: the timetable picks Lucens (8504121), guard blocked
 
 ## Run the agent
 
-Copy `.env.example` to `.env` and fill in the three keys.
+Copy `.env.example` to `.env`, fill in the three keys and pass the file with `--env-file .env`. Nothing else loads it.
 
 - `ANTHROPIC_API_KEY` runs `claude-` models and the judge that grades answers in the bench.
 - `OPENROUTER_API_KEY` runs the OpenRouter models whose ids end in `:free`.
 - `SENTRY_DSN` sends the traces to your Sentry project. Without it the agent runs untraced.
 
 ```
-uv run umstieg ask "Next train to Lucerne?" --model claude-haiku-5-5
-uv run umstieg bench --models claude-haiku-5-5,vendor/model:free --guard on --out results/guard-on.json
+uv run --env-file .env umstieg ask "Next train to Lucerne?" --model claude-haiku-5-5
+uv run --env-file .env umstieg bench --models claude-haiku-5-5,vendor/model:free --guard on --out results/guard-on.json
 ```
 
 Answers replay `data/recordings` (recorded 12 Dec 2026, before the timetable change of 13 Dec) unless `--live` is given.
