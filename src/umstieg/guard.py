@@ -11,6 +11,18 @@ from umstieg.search import SWISS_UIC_PREFIX, plain
 FOREIGN_DESTINATIONS = frozenset({"milano", "munchen"})
 
 
+# Same place under another language's name: a refused id may be retried by the local name.
+EXONYMS = {
+    "geneva": "Genève",
+    "genf": "Genève",
+    "ginevra": "Genève",
+    "milan": "Milano",
+    "mailand": "Milano",
+    "munich": "München",
+    "monaco di baviera": "München",
+}
+
+
 def _words(name: str) -> str:
     return re.sub(r"[^\w]+", " ", plain(name)).strip()
 
@@ -33,10 +45,10 @@ def station_matches(asked: str, resolved: str, resolved_id: str) -> bool:
     return resolved_id.startswith(SWISS_UIC_PREFIX) or want.split()[0] in FOREIGN_DESTINATIONS
 
 
-def names_the_place(asked: str, resolved: str) -> bool:
-    """Report whether the asked name appears as whole words inside the resolved name, as in Sitten and Turgi, Sitten."""
-    want = _words(asked)
-    return bool(want) and re.search(rf"\b{re.escape(want)}\b", _words(resolved)) is not None
+def is_exonym_of(asked: str, resolved: str, resolved_id: str) -> bool:
+    """Report whether the asked name is a known foreign-language name for the resolved station."""
+    local = EXONYMS.get(_words(asked))
+    return local is not None and station_matches(local, resolved, resolved_id)
 
 
 def is_renamed(question: str, asked: str) -> bool:

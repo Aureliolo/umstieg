@@ -379,6 +379,14 @@ def test_an_exonym_block_then_the_local_name_passes(spans: list[dict[str, Any]])
     assert _guard_verdicts(spans, "Milan", "Milano Centrale") == ["blocked", "on"]
 
 
+def test_vivis_then_visp_stays_blocked(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Vivis", "Visp") == ["blocked", "blocked"]
+
+
+def test_martinach_then_martinet_stays_blocked(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Martinach", "Martinet") == ["blocked", "blocked"]
+
+
 def test_geneva_then_geneve_passes(spans: list[dict[str, Any]]) -> None:
     assert _guard_verdicts(spans, "Geneva", "Genève") == ["blocked", "on"]
 
