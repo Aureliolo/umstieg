@@ -23,6 +23,8 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1"
 # USD per million tokens, input and output.
 PRICES = {"haiku": (0.10, 0.50), "sonnet": (2.0, 10.0), "opus": (4.0, 20.0)}
 CACHE_READ, CACHE_WRITE = 0.1, 1.25
+# The SDKs retry 408, 409, 429 and 5xx (so 502 and 503) with backoff.
+RETRIES = 4
 
 
 @dataclass(frozen=True)
@@ -87,7 +89,6 @@ class AnthropicProvider:
             tools=[{"name": TOOL_NAME, "description": TOOL_DESCRIPTION, "input_schema": TOOL_SCHEMA}],
             messages=self._messages,
             output_config={"effort": "low"},
-            thinking={"type": "disabled"},
         )
         self._messages.append(
             {"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in reply.content]},
@@ -153,12 +154,12 @@ def _openrouter_call(call_id: str, raw: str | None) -> ToolCall:
 
 def make_provider(model: str, question: str) -> Provider:
     if model.startswith("claude-"):
-        return AnthropicProvider(anthropic.Anthropic(), model, question)
+        return AnthropicProvider(anthropic.Anthropic(max_retries=RETRIES), model, question)
     if not model.endswith(":free"):
         msg = "only claude- ids and OpenRouter ids ending :free are accepted"
         raise ValueError(msg)
     return OpenRouterProvider(
-        openai.OpenAI(base_url=OPENROUTER_URL, api_key=os.environ["OPENROUTER_API_KEY"]),
+        openai.OpenAI(base_url=OPENROUTER_URL, api_key=os.environ["OPENROUTER_API_KEY"], max_retries=RETRIES),
         model,
         question,
     )

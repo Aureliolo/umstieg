@@ -218,7 +218,7 @@ def test_claude_run_traces_the_wrong_station(spans: list[dict[str, Any]]) -> Non
 
     assert answer.text == "Fahrt nach Neuenburg."
     assert client.requests[0]["output_config"] == {"effort": "low"}
-    assert client.requests[0]["thinking"] == {"type": "disabled"}
+    assert "thinking" not in client.requests[0]
     by_name = {s["name"]: s["attributes"] for s in spans}
     tool = by_name["execute_tool search_connections"]
     assert {k: tool[k]["value"] for k in tool if k.startswith("umstieg.")} == {

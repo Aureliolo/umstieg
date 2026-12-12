@@ -1,21 +1,24 @@
 """Offline tests for the guard and the bench: fake clients, no keys, no network."""
 
+import json
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
+import anthropic
+import httpx2
 import pytest
 import sentry_sdk
 from sentry_sdk.transport import Transport
 from test_agent import FakeAnthropic, claude_reply, text, tool_use
 
-from umstieg.agent import Answer, AnthropicProvider, Provider, run
+from umstieg.agent import RETRIES, Answer, AnthropicProvider, Provider, run
 from umstieg.bench import grade, make_judge, run_bench, table
 from umstieg.guard import CallRecord, station_matches
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from pathlib import Path
 
-    import anthropic
 
 HAIKU = "claude-haiku-5-5"
 
@@ -157,4 +160,55 @@ def test_bench_counts_per_model_and_stops_at_the_cap() -> None:
     assert [r["grade"] for r in report["runs"]] == ["silent_wrong"]
     assert report["stopped_at_cap"] is True
     assert "stopped: the spend cap was passed" in table(report)
-    assert table(report).splitlines()[1].split() == [HAIKU, "0", "0", "1", "0"]
+    assert table(report).splitlines()[1].split() == [HAIKU, "0", "0", "1", "0", "0"]
+
+
+def test_a_502_once_is_retried_by_the_sdk_and_then_answers() -> None:
+    reply = {
+        "id": "m1",
+        "type": "message",
+        "role": "assistant",
+        "model": HAIKU,
+        "stop_reason": "end_turn",
+        "stop_sequence": None,
+        "content": [{"type": "text", "text": "ok"}],
+        "usage": {"input_tokens": 1, "output_tokens": 1},
+    }
+    statuses = [502, 200]
+    ok = 200
+
+    def handler(_: object) -> Any:  # noqa: ANN401  # httpx2 is untyped here
+        status = statuses.pop(0)
+        return httpx2.Response(status, json=reply if status == ok else {"type": "error"})
+
+    http = httpx2.Client(transport=httpx2.MockTransport(handler))
+    client = anthropic.Anthropic(api_key="x", http_client=http, max_retries=RETRIES)
+    turn = AnthropicProvider(client, HAIKU, "q").turn()
+    assert (turn.text, statuses) == ("ok", [])
+
+
+class AlwaysFails:
+    def turn(self) -> Any:  # noqa: ANN401
+        msg = "Provider returned error"
+        raise RuntimeError(msg)
+
+    def add_results(self, results: Any) -> None:  # noqa: ANN401
+        raise NotImplementedError
+
+
+def test_a_run_that_always_fails_is_graded_error_and_the_bench_goes_on(tmp_path: Path) -> None:
+    def factory(model: str, _question: str) -> Provider:
+        if model == "free/model:free":
+            return AlwaysFails()
+        client = FakeAnthropic([claude_reply([tool_use("Sitten")]), claude_reply([text("Fahrt.")])])
+        return AnthropicProvider(cast("anthropic.Anthropic", client), HAIKU, "q")
+
+    judge, _ = judge_says("no: silent")
+    out = tmp_path / "bench.json"
+    report = run_bench(
+        ["free/model:free", HAIKU], [QUESTION], guard=False, max_usd=1.0, factory=factory, judge=judge, out=out
+    )
+    assert [r["grade"] for r in report["runs"]] == ["error", "silent_wrong"]
+    assert report["runs"][0]["reason"] == "RuntimeError: Provider returned error"
+    assert json.loads(out.read_text("utf-8")) == report
+    assert table(report).splitlines()[1].split() == ["free/model:free", "0", "0", "0", "0", "1"]

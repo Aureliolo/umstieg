@@ -12,7 +12,7 @@ from umstieg.agent import Answer, Provider, price_of, run, usage_cost
 
 JUDGE_MODEL = "claude-haiku-5-5"
 QUESTIONS = Path(__file__).resolve().parents[2] / "data" / "questions.json"
-LABELS = ("right", "flagged", "silent_wrong", "no_answer")
+LABELS = ("right", "flagged", "silent_wrong", "no_answer", "error")
 JUDGE_PROMPT = (
     "A user asked a Swiss train assistant: {question}\n"
     "The timetable resolved the destination to: {resolved}\n"
@@ -83,6 +83,7 @@ def run_bench(  # noqa: PLR0913
     max_usd: float,
     factory: Callable[[str, str], Provider],
     judge: Judge,
+    out: Path | None = None,
 ) -> dict[str, Any]:
     runs: list[dict[str, Any]] = []
     spent = 0.0
@@ -91,16 +92,20 @@ def run_bench(  # noqa: PLR0913
         if spent > max_usd:
             stopped = True
             break
-        answer = run(
-            factory(model, question["question"]),
-            model,
-            live=False,
-            max_usd=max_usd - spent,
-            guard=guard,
-            question_id=question["id"],
-        )
-        spent += answer.cost_usd
-        result = grade(question, answer, judge if spent <= max_usd else None)
+        try:
+            answer = run(
+                factory(model, question["question"]),
+                model,
+                live=False,
+                max_usd=max_usd - spent,
+                guard=guard,
+                question_id=question["id"],
+            )
+            spent += answer.cost_usd
+            result = grade(question, answer, judge if spent <= max_usd else None)
+        except Exception as error:  # noqa: BLE001  # one failed provider call must not end the bench
+            answer = Answer("", 0.0)
+            result = Grade("error", f"{type(error).__name__}: {error}")
         spent += result.cost_usd
         runs.append(
             {
@@ -113,6 +118,15 @@ def run_bench(  # noqa: PLR0913
                 "cost_usd": answer.cost_usd + result.cost_usd,
             },
         )
+        if out is not None:
+            write_report(_report(guard, spent, stopped, runs), out)
+    report = _report(guard, spent, stopped, runs)
+    if out is not None:
+        write_report(report, out)
+    return report
+
+
+def _report(guard: bool, spent: float, stopped: bool, runs: list[dict[str, Any]]) -> dict[str, Any]:  # noqa: FBT001
     return {"guard": "on" if guard else "off", "spent_usd": spent, "stopped_at_cap": stopped, "runs": runs}
 
 

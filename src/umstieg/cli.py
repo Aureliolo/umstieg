@@ -9,7 +9,7 @@ import anthropic
 import sentry_sdk
 
 from umstieg.agent import make_provider, run
-from umstieg.bench import QUESTIONS, make_judge, run_bench, table, write_report
+from umstieg.bench import QUESTIONS, make_judge, run_bench, table
 
 
 def main() -> None:
@@ -38,8 +38,8 @@ def main() -> None:
             max_usd=args.max_usd,
             factory=make_provider,
             judge=make_judge(anthropic.Anthropic()),
+            out=args.out,
         )
-        write_report(report, args.out)
         print(table(report))  # noqa: T201
         sentry_sdk.flush()
         return
