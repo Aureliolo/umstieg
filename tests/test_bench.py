@@ -33,6 +33,12 @@ HAIKU = "claude-haiku-5-5"
         ("Zurich", "Zürich HB", "8503000", True),
         ("Milano", "Milano Centrale", "8301700", True),
         ("Milan", "Milano Centrale", "8301700", False),
+        ("Milano Centrale", "Milano Centrale", "8301700", True),
+        ("Bern", "Bernau", "8500000", False),
+        ("Zürich Flughafen Bahnhof", "Zürich Flughafen, Bahnhof", "8573205", True),
+        ("Solothurn Hauptbahnhof", "Solothurn, Hauptbahnhof", "8572373", True),
+        ("St Gallen", "St. Gallen", "8506302", True),
+        ("Biel Bienne", "Biel/Bienne, Bahnhof/Gare", "8576391", True),
     ],
 )
 def test_station_match_rule(asked: str, resolved: str, resolved_id: str, *, expected: bool) -> None:

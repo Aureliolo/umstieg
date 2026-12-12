@@ -11,6 +11,10 @@ from umstieg.search import SWISS_UIC_PREFIX, plain
 FOREIGN_DESTINATIONS = frozenset({"milano", "munchen"})
 
 
+def _words(name: str) -> str:
+    return re.sub(r"[^\w]+", " ", plain(name)).strip()
+
+
 @dataclass(frozen=True)
 class CallRecord:
     asked: str
@@ -21,12 +25,11 @@ class CallRecord:
 
 
 def station_matches(asked: str, resolved: str, resolved_id: str) -> bool:
-    """Match when the name before the first comma is the asked name or starts with it as a word."""
-    want = plain(asked)
-    head = plain(resolved.split(",", 1)[0])
-    if not want or not re.match(re.escape(want) + r"\b", head):
+    """Match when the resolved name, punctuation folded, starts with the asked name as whole words."""
+    want = _words(asked)
+    if not want or not re.match(re.escape(want) + r"\b", _words(resolved)):
         return False
-    return resolved_id.startswith(SWISS_UIC_PREFIX) or want in FOREIGN_DESTINATIONS
+    return resolved_id.startswith(SWISS_UIC_PREFIX) or want.split()[0] in FOREIGN_DESTINATIONS
 
 
 def mismatch_error(asked: str, resolved: str) -> str:
