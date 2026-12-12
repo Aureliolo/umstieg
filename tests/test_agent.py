@@ -361,3 +361,27 @@ def test_an_always_empty_reply_fails_after_the_retries() -> None:
         run(provider, "x/y:free", live=False, max_usd=0.0)
     assert str(failed.value.__cause__) == "empty reply from provider"
     assert len(attempts) == RETRIES + 1
+
+
+@pytest.mark.parametrize(
+    ("place", "line"),
+    [
+        ("Lucerne", "the timetable picks Lucens (8504121), guard blocked"),
+        ("Luzern", "the timetable picks Luzern ("),
+    ],
+)
+def test_locate_prints_station_id_and_guard_verdict(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], place: str, line: str
+) -> None:
+    monkeypatch.setattr("sys.argv", ["umstieg", "locate", place])
+    main()
+    out = capsys.readouterr().out
+    assert line in out
+    assert ("guard passed" in out) == (place == "Luzern")
+
+
+def test_locate_without_recording_exits_with_one_line(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["umstieg", "locate", "Nowhereville"])
+    with pytest.raises(SystemExit) as stopped:
+        main()
+    assert stopped.value.code == "No recording for Nowhereville. Try --live."
