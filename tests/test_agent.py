@@ -4,17 +4,19 @@ import json
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
+import anthropic
+import httpx2
 import pytest
 import sentry_sdk
 from sentry_sdk.transport import Transport
 
-from umstieg.agent import AnthropicProvider, OpenRouterProvider, make_provider, run
+from umstieg.agent import Answer, AnthropicProvider, OpenRouterProvider, make_provider, run
+from umstieg.cli import main
 from umstieg.search import search_connections
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    import anthropic
     import openai
 
 
@@ -93,6 +95,109 @@ def test_replay_miss_says_no_connection_found(destination: str) -> None:
     assert result.payload["note"] == "no connection found"
 
 
+def test_replay_with_another_origin_is_a_miss() -> None:
+    assert search_connections("Genève", "Bern", live=False).miss
+    assert not search_connections("Zurich", "Sion", live=False).miss
+
+
+@pytest.mark.parametrize("model", ["claude-opus-4-1", "claude-3-haiku-20240307", "claude-sonnet-4-5"])
+def test_unpriced_claude_ids_are_refused(model: str) -> None:
+    with pytest.raises(ValueError, match="no price"):
+        AnthropicProvider(cast("anthropic.Anthropic", object()), model, "q")
+
+
+def test_live_search_calls_the_api(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict[str, Any] = {}
+    body = json.dumps(
+        {
+            "connections": [
+                {
+                    "from": {"station": {"name": "Genève", "id": "8501008"}, "departure": "d"},
+                    "to": {"station": {"name": "Bern", "id": "8507000"}, "arrival": "a"},
+                    "duration": "01d",
+                    "transfers": 0,
+                },
+            ],
+        },
+    )
+
+    def get(url: str, **kwargs: Any) -> SimpleNamespace:  # noqa: ANN401  # mirrors httpx.get
+        seen.update(url=url, **kwargs)
+        return SimpleNamespace(text=body, raise_for_status=lambda: None)
+
+    monkeypatch.setattr("umstieg.search.httpx.get", get)
+    result = search_connections("Genève", "Bern", live=True)
+    assert seen["params"] == {"limit": 1, "from": "Genève", "to": "Bern"}
+    assert (result.resolved, result.foreign) == ("Bern", False)
+
+
+def test_cli_routes_ask_to_run_and_inits_sentry_only_with_a_dsn(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: dict[str, Any] = {}
+
+    def fake_provider(model: str, question: str) -> Any:  # noqa: ANN401  # stands in for a Provider
+        return (model, question)
+
+    def fake_init(**kwargs: Any) -> None:  # noqa: ANN401
+        calls.setdefault("init", kwargs)
+
+    monkeypatch.setattr("umstieg.cli.make_provider", fake_provider)
+
+    def fake_run(provider: object, model: str, *, live: bool, max_usd: float) -> Answer:
+        calls.update(provider=provider, model=model, live=live, max_usd=max_usd)
+        return Answer("hi", 0.0)
+
+    monkeypatch.setattr("umstieg.cli.run", fake_run)
+    monkeypatch.setattr("umstieg.cli.sentry_sdk.init", fake_init)
+    monkeypatch.setattr("sys.argv", ["umstieg", "ask", "q?", "--model", "m"])
+    monkeypatch.delenv("SENTRY_DSN", raising=False)
+    main()
+    assert calls == {"provider": ("m", "q?"), "model": "m", "live": False, "max_usd": 0.05}
+    monkeypatch.setenv("SENTRY_DSN", "http://k@localhost/1")
+    main()
+    assert calls["init"]["dsn"] == "http://k@localhost/1"
+
+
+def test_real_sdks_give_one_trace_with_chat_and_tool_spans(spans: list[dict[str, Any]]) -> None:
+    claude_replies: list[dict[str, Any]] = [
+        {
+            "id": "m1",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-haiku-5-5",
+            "stop_reason": "tool_use",
+            "stop_sequence": None,
+            "content": [
+                {"type": "tool_use", "id": "t1", "name": "search_connections", "input": tool_use("Sion").input},
+            ],
+            "usage": {"input_tokens": 100, "output_tokens": 10},
+        },
+        {
+            "id": "m2",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "stop_sequence": None,
+            "content": [{"type": "text", "text": "ok"}],
+            "usage": {"input_tokens": 100, "output_tokens": 10},
+        },
+    ]
+
+    def handler(_: object) -> Any:  # noqa: ANN401  # httpx2 is untyped here
+        return httpx2.Response(200, json=claude_replies.pop(0))
+
+    http = httpx2.Client(transport=httpx2.MockTransport(handler))
+    client = anthropic.Anthropic(api_key="x", http_client=http)
+    run(AnthropicProvider(client, "claude-haiku-5-5", "q"), "claude-haiku-5-5", live=False, max_usd=1)
+    sentry_sdk.flush()
+
+    root = next(s for s in spans if s["name"] == "invoke_agent umstieg")
+    others = [s for s in spans if s["attributes"]["sentry.op"]["value"].startswith("gen_ai.") and s is not root]
+    ops = sorted(s["attributes"]["sentry.op"]["value"] for s in others)
+    assert ops == ["gen_ai.chat", "gen_ai.chat", "gen_ai.execute_tool"]
+    assert {s["parent_span_id"] for s in others} == {root["span_id"]}
+
+
 def test_claude_run_traces_the_wrong_station(spans: list[dict[str, Any]]) -> None:
     client = FakeAnthropic([claude_reply([tool_use("Neuenburg")]), claude_reply([text("Fahrt nach Neuenburg.")])])
     provider = AnthropicProvider(cast("anthropic.Anthropic", client), "claude-haiku-5-5", "Zug nach Neuenburg?")
@@ -113,7 +218,8 @@ def test_claude_run_traces_the_wrong_station(spans: list[dict[str, Any]]) -> Non
     }
     assert tool["sentry.op"]["value"] == "gen_ai.execute_tool"
     assert by_name["invoke_agent umstieg"]["sentry.op"]["value"] == "gen_ai.invoke_agent"
-    assert len({s["trace_id"] for s in spans}) == 1
+    root = next(s for s in spans if s["name"] == "invoke_agent umstieg")
+    assert next(s for s in spans if s["name"] == "execute_tool search_connections")["parent_span_id"] == root["span_id"]
     assert not [k for s in spans for k in s["attributes"] if k.startswith("gen_ai.cost")]
 
 

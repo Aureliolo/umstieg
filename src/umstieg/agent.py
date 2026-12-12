@@ -51,7 +51,7 @@ class Provider(Protocol):
 
 def _price(model: str) -> tuple[float, float]:
     for family, price in PRICES.items():
-        if family in model:
+        if model == f"claude-{family}-5-5":
             return price
     msg = f"no price for {model}"
     raise ValueError(msg)

@@ -50,6 +50,16 @@ def slug(name: str) -> str:
     return re.sub(r"[^\w]+", "_", unicodedata.normalize("NFD", name))
 
 
+def _plain(name: str) -> str:
+    decomposed = unicodedata.normalize("NFD", name.casefold())
+    return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).split())
+
+
+def _same_place(asked: str, recorded: str) -> bool:
+    asked, recorded = _plain(asked), _plain(recorded)
+    return bool(asked) and recorded.startswith(asked)
+
+
 def _trim(body: str) -> SearchResult:
     connections = cast("list[dict[str, Any]]", json.loads(body).get("connections") or [])
     if not connections:
@@ -72,7 +82,7 @@ def _trim(body: str) -> SearchResult:
 
 
 def search_connections(origin: str, destination: str, *, live: bool) -> SearchResult:
-    """Replay is keyed by destination only, since every recording was fetched from the question's own origin."""
+    """Replay is keyed by destination. An origin other than the recorded one is a miss, never a swapped answer."""
     if live:
         reply = httpx.get(
             API,
@@ -85,4 +95,8 @@ def search_connections(origin: str, destination: str, *, live: bool) -> SearchRe
     recording = RECORDINGS / f"connections_{slug(destination)}.json"
     if not recording.exists():
         return SearchResult(NO_CONNECTION)
-    return _trim(json.loads(recording.read_text("utf-8"))["body"])
+    body = cast("str", json.loads(recording.read_text("utf-8"))["body"])
+    recorded = cast("list[dict[str, Any]]", json.loads(body).get("connections") or [])
+    if recorded and not _same_place(origin, recorded[0]["from"]["station"]["name"]):
+        return SearchResult(NO_CONNECTION)
+    return _trim(body)
