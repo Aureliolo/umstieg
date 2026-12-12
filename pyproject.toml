@@ -35,7 +35,8 @@ pyright = "pyright"
 ty = "ty check"
 test = "pytest"
 dead = "vulture src tests --min-confidence 100"
-gate = ["lint", "format", "pyright", "ty", "test", "dead"]
+copies = { shell = "npx jscpd --baseline-from-ref main --fail-on-new-clones" }
+gate = ["lint", "format", "pyright", "ty", "test", "dead", "copies"]
 
 [tool.ruff]
 line-length = 120

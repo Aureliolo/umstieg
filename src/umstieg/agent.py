@@ -10,6 +10,7 @@ import openai
 import sentry_sdk
 from sentry_sdk.consts import OP, SPANDATA
 
+from umstieg.guard import CallRecord, mismatch_error, report_mismatch, station_matches
 from umstieg.search import TOOL_DESCRIPTION, TOOL_NAME, TOOL_SCHEMA, search_connections
 
 SYSTEM = (
@@ -17,6 +18,7 @@ SYSTEM = (
     "If the user names no origin, use Zürich HB."
 )
 MAX_TURNS = 6
+INVALID_ARGUMENTS = "Invalid arguments, send JSON with origin and destination."
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
 # USD per million tokens, input and output.
 PRICES = {"haiku": (0.10, 0.50), "sonnet": (2.0, 10.0), "opus": (4.0, 20.0)}
@@ -28,6 +30,7 @@ class ToolCall:
     id: str
     origin: str
     destination: str
+    error: str | None = None
 
 
 @dataclass(frozen=True)
@@ -42,6 +45,7 @@ class Answer:
     text: str
     cost_usd: float
     stopped: str | None = None
+    calls: tuple[CallRecord, ...] = ()
 
 
 class Provider(Protocol):
@@ -50,7 +54,7 @@ class Provider(Protocol):
     def add_results(self, results: list[tuple[ToolCall, str]]) -> None: ...
 
 
-def _price(model: str) -> tuple[float, float]:
+def price_of(model: str) -> tuple[float, float]:
     for family, price in PRICES.items():
         if model == f"claude-{family}-5-5":
             return price
@@ -58,11 +62,21 @@ def _price(model: str) -> tuple[float, float]:
     raise ValueError(msg)
 
 
+def usage_cost(price: tuple[float, float], use: Any) -> float:  # noqa: ANN401
+    price_in, price_out = price
+    return (
+        use.input_tokens * price_in
+        + use.output_tokens * price_out
+        + (use.cache_read_input_tokens or 0) * price_in * CACHE_READ
+        + (use.cache_creation_input_tokens or 0) * price_in * CACHE_WRITE
+    ) / 1e6
+
+
 class AnthropicProvider:
     def __init__(self, client: anthropic.Anthropic, model: str, question: str) -> None:
         self._client = client
         self._model = model
-        self._price = _price(model)
+        self._price = price_of(model)
         self._messages: list[Any] = [{"role": "user", "content": question}]
 
     def turn(self) -> Turn:
@@ -79,13 +93,7 @@ class AnthropicProvider:
             {"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in reply.content]},
         )
         use = reply.usage
-        price_in, price_out = self._price
-        cost = (
-            use.input_tokens * price_in
-            + use.output_tokens * price_out
-            + (use.cache_read_input_tokens or 0) * price_in * CACHE_READ
-            + (use.cache_creation_input_tokens or 0) * price_in * CACHE_WRITE
-        ) / 1e6
+        cost = usage_cost(self._price, use)
         text = " ".join(b.text for b in reply.content if b.type == "text")
         calls = [
             ToolCall(b.id, str(args.get("origin", "")), str(args.get("destination", "")))
@@ -123,18 +131,24 @@ class OpenRouterProvider:
         )
         message = reply.choices[0].message
         self._messages.append(message.model_dump(include={"role", "content", "tool_calls"}, exclude_none=True))
-        calls = [
-            ToolCall(c.id, str(args.get("origin", "")), str(args.get("destination", "")))
-            for c in message.tool_calls or []
-            if c.type == "function"
-            for args in [cast("dict[str, Any]", json.loads(c.function.arguments or "{}"))]
-        ]
+        calls = [_openrouter_call(c.id, c.function.arguments) for c in message.tool_calls or [] if c.type == "function"]
         return Turn(message.content or "", calls, 0.0)
 
     def add_results(self, results: list[tuple[ToolCall, str]]) -> None:
         self._messages.extend(
             {"role": "tool", "tool_call_id": call.id, "content": content} for call, content in results
         )
+
+
+def _openrouter_call(call_id: str, raw: str | None) -> ToolCall:
+    try:
+        parsed = json.loads(raw or "{}")
+    except json.JSONDecodeError:
+        parsed = None
+    if not isinstance(parsed, dict):
+        return ToolCall(call_id, "", "", INVALID_ARGUMENTS)
+    args = cast("dict[str, Any]", parsed)
+    return ToolCall(call_id, str(args.get("origin", "")), str(args.get("destination", "")))
 
 
 def make_provider(model: str, question: str) -> Provider:
@@ -150,7 +164,11 @@ def make_provider(model: str, question: str) -> Provider:
     )
 
 
-def _execute(call: ToolCall, *, live: bool) -> str:
+def _execute(  # noqa: PLR0913
+    call: ToolCall, *, live: bool, guard: bool, model: str, question_id: str, records: list[CallRecord]
+) -> str:
+    if call.error:
+        return json.dumps({"error": call.error})
     with sentry_sdk.start_span(
         name=f"execute_tool {TOOL_NAME}",
         attributes={
@@ -161,16 +179,36 @@ def _execute(call: ToolCall, *, live: bool) -> str:
         },
     ) as span:
         result = search_connections(call.origin, call.destination, live=live)
+        blocked = (
+            guard
+            and result.resolved is not None
+            and result.resolved_id is not None
+            and not station_matches(call.destination, result.resolved, result.resolved_id)
+        )
+        span.set_attribute("umstieg.guard", "blocked" if blocked else "on" if guard else "off")
+        records.append(CallRecord(call.destination, result.resolved, result.resolved_id, result.foreign, blocked))
         span.set_attribute("umstieg.miss", result.miss)
         if result.resolved is not None and result.resolved_id is not None:
             span.set_attribute("umstieg.resolved", result.resolved)
             span.set_attribute("umstieg.resolved_id", result.resolved_id)
             span.set_attribute("umstieg.foreign", bool(result.foreign))
+        if blocked and result.resolved is not None:
+            report_mismatch(call.destination, result.resolved, model=model, question_id=question_id)
+            return json.dumps({"error": mismatch_error(call.destination, result.resolved)}, ensure_ascii=False)
         return json.dumps(result.payload, ensure_ascii=False)
 
 
-def run(provider: Provider, model: str, *, live: bool, max_usd: float) -> Answer:
+def run(  # noqa: PLR0913
+    provider: Provider,
+    model: str,
+    *,
+    live: bool,
+    max_usd: float,
+    guard: bool = False,
+    question_id: str = "",
+) -> Answer:
     spent = 0.0
+    records: list[CallRecord] = []
     text = ""
     with sentry_sdk.start_span(
         name="invoke_agent umstieg",
@@ -183,11 +221,19 @@ def run(provider: Provider, model: str, *, live: bool, max_usd: float) -> Answer
     ):
         for _ in range(MAX_TURNS):
             if spent > max_usd:
-                return Answer(text, spent, "budget")
+                return Answer(text, spent, "budget", tuple(records))
             turn = provider.turn()
             spent += turn.cost_usd
             text = turn.text
             if not turn.calls:
-                return Answer(text, spent)
-            provider.add_results([(call, _execute(call, live=live)) for call in turn.calls])
-    return Answer(text, spent, "turns")
+                return Answer(text, spent, None, tuple(records))
+            provider.add_results(
+                [
+                    (
+                        call,
+                        _execute(call, live=live, guard=guard, model=model, question_id=question_id, records=records),
+                    )
+                    for call in turn.calls
+                ],
+            )
+    return Answer(text, spent, "turns", tuple(records))

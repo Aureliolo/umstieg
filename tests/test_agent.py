@@ -227,6 +227,7 @@ def test_claude_run_traces_the_wrong_station(spans: list[dict[str, Any]]) -> Non
         "umstieg.resolved": "Neuenburg(Baden)",
         "umstieg.resolved_id": "8030446",
         "umstieg.foreign": True,
+        "umstieg.guard": "off",
     }
     assert tool["sentry.op"]["value"] == "gen_ai.execute_tool"
     assert by_name["invoke_agent umstieg"]["sentry.op"]["value"] == "gen_ai.invoke_agent"
@@ -298,6 +299,26 @@ def test_openrouter_run_uses_the_same_tool_and_costs_nothing() -> None:
     assert requests[0]["tools"][0]["function"]["name"] == "search_connections"
     assert requests[1]["messages"][-1]["role"] == "tool"
     assert "Turgi, Sitten" in requests[1]["messages"][-1]["content"]
+
+
+def test_malformed_tool_arguments_go_back_to_the_model_as_an_error() -> None:
+    bad = SimpleNamespace(type="function", id="c1", function=SimpleNamespace(arguments="{origin: Bern"))
+    sent: list[list[dict[str, Any]]] = []
+    messages = [SimpleNamespace(content=None, tool_calls=[bad]), SimpleNamespace(content="Sorry.", tool_calls=None)]
+
+    def create(**kwargs: Any) -> SimpleNamespace:  # noqa: ANN401
+        sent.append(list(kwargs["messages"]))
+        message = messages.pop(0)
+        message.model_dump = lambda **_: {"role": "assistant", "content": message.content}  # pyright: ignore[reportUnknownLambdaType]  # fake method
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    provider = OpenRouterProvider(cast("openai.OpenAI", client), "x/y:free", "Zug nach Bern?")
+    answer = run(provider, "x/y:free", live=False, max_usd=0.0)
+
+    assert answer.text == "Sorry."
+    assert answer.calls == ()
+    assert "Invalid arguments, send JSON with origin and destination." in sent[1][-1]["content"]
 
 
 def test_make_provider_routes_by_model_id(monkeypatch: pytest.MonkeyPatch) -> None:

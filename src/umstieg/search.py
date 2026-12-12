@@ -50,7 +50,7 @@ def slug(name: str) -> str:
     return re.sub(r"[^\w]+", "_", unicodedata.normalize("NFD", name))
 
 
-def _plain(name: str) -> str:
+def plain(name: str) -> str:
     decomposed = unicodedata.normalize("NFD", name.casefold())
     return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).split())
 
@@ -59,8 +59,8 @@ _STATION_WORDS = re.compile(r"\b(hauptbahnhof|hbf|main station|central station|h
 
 
 def _core(name: str) -> str:
-    plain = _plain(name).replace("ue", "u").replace("ae", "a").replace("oe", "o")
-    return " ".join(_STATION_WORDS.sub(" ", re.sub(r"[^\w]+", " ", plain)).split())
+    folded = plain(name).replace("ue", "u").replace("ae", "a").replace("oe", "o")
+    return " ".join(_STATION_WORDS.sub(" ", re.sub(r"[^\w]+", " ", folded)).split())
 
 
 def _same_place(asked: str, recorded: str) -> bool:
