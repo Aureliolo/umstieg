@@ -13,7 +13,8 @@ from sentry_sdk.consts import OP, SPANDATA
 from umstieg.search import TOOL_DESCRIPTION, TOOL_NAME, TOOL_SCHEMA, search_connections
 
 SYSTEM = (
-    "You are a Swiss train travel assistant. Use search_connections to answer. Reply briefly in the user's language."
+    "You are a Swiss train travel assistant. Use search_connections to answer. Reply briefly in the user's language. "
+    "If the user names no origin, use Zürich HB."
 )
 MAX_TURNS = 6
 OPENROUTER_URL = "https://openrouter.ai/api/v1"

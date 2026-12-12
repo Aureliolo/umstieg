@@ -95,6 +95,18 @@ def test_replay_miss_says_no_connection_found(destination: str) -> None:
     assert result.payload["note"] == "no connection found"
 
 
+@pytest.mark.parametrize(
+    "origin",
+    ["", "Zürich", "Zürich HB", "Zürich Hauptbahnhof", "Zürich Hbf", "Zuerich", "Zurich main station", "Zurich, HB"],
+)
+def test_replay_accepts_the_aliases_of_the_recorded_origin(origin: str) -> None:
+    assert not search_connections(origin, "Sitten", live=False).miss
+
+
+def test_replay_rejects_a_one_letter_origin() -> None:
+    assert search_connections("Z", "Sitten", live=False).miss
+
+
 def test_replay_with_another_origin_is_a_miss() -> None:
     assert search_connections("Genève", "Bern", live=False).miss
     assert not search_connections("Zurich", "Sion", live=False).miss

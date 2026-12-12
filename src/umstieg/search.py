@@ -55,9 +55,17 @@ def _plain(name: str) -> str:
     return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).split())
 
 
+_STATION_WORDS = re.compile(r"\b(hauptbahnhof|hbf|main station|central station|hb)\b")
+
+
+def _core(name: str) -> str:
+    plain = _plain(name).replace("ue", "u").replace("ae", "a").replace("oe", "o")
+    return " ".join(_STATION_WORDS.sub(" ", re.sub(r"[^\w]+", " ", plain)).split())
+
+
 def _same_place(asked: str, recorded: str) -> bool:
-    asked, recorded = _plain(asked), _plain(recorded)
-    return bool(asked) and recorded.startswith(asked)
+    """Match when no origin is named, or when both name one place, main-station aliases included."""
+    return not asked.strip() or _core(asked) == _core(recorded)
 
 
 def _trim(body: str) -> SearchResult:
