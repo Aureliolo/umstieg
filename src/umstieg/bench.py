@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from umstieg.agent import Answer, Provider, price_of, run, usage_cost
+from umstieg.agent import Answer, Provider, RunFailed, price_of, run, usage_cost
 
 JUDGE_MODEL = "claude-haiku-5-5"
 QUESTIONS = Path(__file__).resolve().parents[2] / "data" / "questions.json"
@@ -101,12 +101,18 @@ def run_bench(  # noqa: PLR0913
                 guard=guard,
                 question_id=question["id"],
             )
-            spent += answer.cost_usd
-            result = grade(question, answer, judge if spent <= max_usd else None)
+        except RunFailed as failed:
+            answer = failed.answer
+            result = _error(failed.__cause__)
         except Exception as error:  # noqa: BLE001  # one failed provider call must not end the bench
             answer = Answer("", 0.0)
-            result = Grade("error", f"{type(error).__name__}: {error}")
-        spent += result.cost_usd
+            result = _error(error)
+        else:
+            try:
+                result = grade(question, answer, judge if spent + answer.cost_usd <= max_usd else None)
+            except Exception as error:  # noqa: BLE001  # a failed judge keeps the answer and its cost
+                result = _error(error)
+        spent += answer.cost_usd + result.cost_usd
         runs.append(
             {
                 "model": model,
@@ -124,6 +130,10 @@ def run_bench(  # noqa: PLR0913
     if out is not None:
         write_report(report, out)
     return report
+
+
+def _error(error: BaseException | None) -> Grade:
+    return Grade("error", f"{type(error).__name__}: {error}")
 
 
 def _report(guard: bool, spent: float, stopped: bool, runs: list[dict[str, Any]]) -> dict[str, Any]:  # noqa: FBT001

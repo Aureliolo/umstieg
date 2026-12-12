@@ -199,6 +199,14 @@ def _execute(  # noqa: PLR0913
         return json.dumps(result.payload, ensure_ascii=False)
 
 
+class RunFailed(Exception):  # noqa: N818
+    """A turn raised after earlier turns were billed: carries what was spent so callers can still count it."""
+
+    def __init__(self, answer: Answer) -> None:
+        super().__init__(str(answer))
+        self.answer = answer
+
+
 def run(  # noqa: PLR0913
     provider: Provider,
     model: str,
@@ -223,7 +231,10 @@ def run(  # noqa: PLR0913
         for _ in range(MAX_TURNS):
             if spent > max_usd:
                 return Answer(text, spent, "budget", tuple(records))
-            turn = provider.turn()
+            try:
+                turn = provider.turn()
+            except Exception as error:
+                raise RunFailed(Answer(text, spent, "error", tuple(records))) from error
             spent += turn.cost_usd
             text = turn.text
             if not turn.calls:

@@ -11,8 +11,8 @@ import sentry_sdk
 from sentry_sdk.transport import Transport
 from test_agent import FakeAnthropic, claude_reply, text, tool_use
 
-from umstieg.agent import RETRIES, Answer, AnthropicProvider, Provider, run
-from umstieg.bench import grade, make_judge, run_bench, table
+from umstieg.agent import RETRIES, Answer, AnthropicProvider, Provider, ToolCall, Turn, run
+from umstieg.bench import Verdict, grade, make_judge, run_bench, table
 from umstieg.guard import CallRecord, station_matches
 
 if TYPE_CHECKING:
@@ -212,3 +212,55 @@ def test_a_run_that_always_fails_is_graded_error_and_the_bench_goes_on(tmp_path:
     assert report["runs"][0]["reason"] == "RuntimeError: Provider returned error"
     assert json.loads(out.read_text("utf-8")) == report
     assert table(report).splitlines()[1].split() == ["free/model:free", "0", "0", "0", "0", "1"]
+
+
+class PaidThenFails:
+    def __init__(self, *, fail: bool = True) -> None:
+        self.n = 0
+        self.fail = fail
+
+    def turn(self) -> Turn:
+        self.n += 1
+        if self.n == 1:
+            return Turn("", [ToolCall("t1", "Zurich", "Sitten")], 0.40)
+        if self.fail:
+            msg = "502"
+            raise RuntimeError(msg)
+        return Turn("done", [], 0.05)
+
+    def add_results(self, results: object) -> None:
+        pass
+
+
+def test_a_run_failing_after_a_paid_turn_still_counts_its_cost_against_the_cap() -> None:
+    questions = [{"id": f"q{i}", "question": "x", "expected": "Sion"} for i in range(3)]
+
+    def judge(*_: str) -> Verdict:
+        pytest.fail("not reached")
+
+    report = run_bench(
+        [HAIKU], questions, guard=False, max_usd=0.50, factory=lambda _m, _q: PaidThenFails(), judge=judge
+    )
+    assert [r["grade"] for r in report["runs"]] == ["error", "unjudged"]
+    assert report["spent_usd"] == pytest.approx(0.80)
+    assert report["stopped_at_cap"] is True
+    assert report["runs"][0]["cost_usd"] == pytest.approx(0.40)
+
+
+def test_a_failing_judge_keeps_the_answer_and_its_cost() -> None:
+    def broken(*_: str) -> Verdict:
+        msg = "judge down"
+        raise RuntimeError(msg)
+
+    report = run_bench(
+        [HAIKU],
+        [{"id": "q", "question": "x", "expected": "Lausanne"}],
+        guard=False,
+        max_usd=5,
+        factory=lambda _m, _q: PaidThenFails(fail=False),
+        judge=broken,
+    )
+    assert report["runs"][0]["grade"] == "error"
+    assert report["runs"][0]["answer"] == "done"
+    assert report["spent_usd"] == pytest.approx(0.45)
+    assert report["runs"][0]["cost_usd"] == pytest.approx(0.45)
