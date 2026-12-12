@@ -363,6 +363,28 @@ def test_an_always_empty_reply_fails_after_the_retries() -> None:
     assert len(attempts) == RETRIES + 1
 
 
+def _guard_verdicts(spans: list[dict[str, Any]], *asked: str) -> list[str]:
+    replies = [claude_reply([tool_use(a, f"t{i}")]) for i, a in enumerate(asked)] + [claude_reply([text("ok")])]
+    provider = AnthropicProvider(cast("anthropic.Anthropic", FakeAnthropic(replies)), "claude-haiku-5-5", "q")
+    run(provider, "claude-haiku-5-5", live=False, max_usd=0.05, guard=True)
+    sentry_sdk.flush()
+    return [s["attributes"]["umstieg.guard"]["value"] for s in spans if s["name"] == "execute_tool search_connections"]
+
+
+def test_a_blocked_station_stays_blocked_when_retried_by_its_own_name(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Sitten", "Turgi, Sitten") == ["blocked", "blocked"]
+
+
+def test_a_correct_retry_still_passes(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Lucerne", "Luzern") == ["blocked", "on"]
+
+
+def test_the_block_memory_is_per_run(spans: list[dict[str, Any]]) -> None:
+    assert _guard_verdicts(spans, "Sitten") == ["blocked"]
+    spans.clear()
+    assert _guard_verdicts(spans, "Turgi, Sitten") == ["on"]
+
+
 @pytest.mark.parametrize(
     ("place", "line"),
     [

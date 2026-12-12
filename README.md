@@ -25,7 +25,7 @@ Copy `.env.example` to `.env`, fill in the three keys and pass the file with `--
 
 ```
 uv run --env-file .env umstieg ask "Next train to Lucerne?" --model claude-haiku-5-5
-uv run --env-file .env umstieg bench --models claude-haiku-5-5,vendor/model:free --guard on --out results/guard-on.json
+uv run --env-file .env umstieg bench --models claude-haiku-5-5,liquid/lfm-3-1.7b:free --guard on --out results/guard-on.json
 ```
 
 Answers replay `data/recordings` (recorded 12 Dec 2026, before the timetable change of 13 Dec) unless `--live` is given.

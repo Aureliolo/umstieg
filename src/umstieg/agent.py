@@ -181,7 +181,15 @@ def make_provider(model: str, question: str) -> Provider:
 
 
 def _execute(  # noqa: PLR0913
-    call: ToolCall, *, live: bool, guard: bool, model: str, question_id: str, question: str, records: list[CallRecord]
+    call: ToolCall,
+    *,
+    live: bool,
+    guard: bool,
+    model: str,
+    question_id: str,
+    question: str,
+    records: list[CallRecord],
+    refused: set[str],
 ) -> str:
     if call.error:
         return json.dumps({"error": call.error})
@@ -197,12 +205,18 @@ def _execute(  # noqa: PLR0913
         renamed = is_renamed(question, call.destination)
         span.set_attribute("umstieg.renamed", renamed)
         result = search_connections(call.origin, call.destination, live=live)
+        # A refused id stays refused, or the model retries with the wrong station's own name and passes.
         blocked = (
             guard
             and result.resolved is not None
             and result.resolved_id is not None
-            and not station_matches(call.destination, result.resolved, result.resolved_id)
+            and (
+                result.resolved_id in refused
+                or not station_matches(call.destination, result.resolved, result.resolved_id)
+            )
         )
+        if blocked and result.resolved_id is not None:
+            refused.add(result.resolved_id)
         span.set_attribute("umstieg.guard", "blocked" if blocked else "on" if guard else "off")
         records.append(
             CallRecord(call.destination, result.resolved, result.resolved_id, result.foreign, blocked, renamed)
@@ -250,6 +264,7 @@ def run(  # noqa: PLR0913
 ) -> Answer:
     spent = 0.0
     records: list[CallRecord] = []
+    refused: set[str] = set()
     text = ""
     conversation = (
         f"{question_id or 'ask'}-{'on' if guard else 'off'}-{model.rsplit('/', 1)[-1]}-{uuid.uuid4().hex[:8]}"
@@ -289,6 +304,7 @@ def run(  # noqa: PLR0913
                             question_id=question_id,
                             question=question,
                             records=records,
+                            refused=refused,
                         ),
                     )
                     for call in turn.calls
