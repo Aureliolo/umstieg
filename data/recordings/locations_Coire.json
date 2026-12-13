@@ -1,0 +1,1 @@
+{"url":"https://transport.opendata.ch/v1/locations?type=station&query=Coire","fetched":"2026-12-11T23:06:42.438Z","body":"{\"stations\":[{\"id\":\"8501530\",\"name\":\"Commeire\",\"score\":null,\"coordinate\":{\"type\":\"WGS84\",\"x\":46.023763,\"y\":7.165538},\"distance\":null,\"icon\":\"bus\"}]}"}

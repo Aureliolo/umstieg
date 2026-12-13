@@ -1,0 +1,1832 @@
+{
+ "guard": "on",
+ "spent_usd": 0.0001469,
+ "stopped_at_cap": false,
+ "runs": [
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "sitten",
+   "calls": [
+    {
+     "asked": "Sitten",
+     "resolved": "Turgi, Sitten",
+     "resolved_id": "8578673",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Turgi, Sitten",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Sitten, Appenzell",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Turgi",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Sitten (Appenzell)",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Sitten",
+     "resolved": "Turgi, Sitten",
+     "resolved_id": "8578673",
+     "foreign": false,
+     "blocked": true
+    }
+   ],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "martinach",
+   "calls": [
+    {
+     "asked": "Martinach",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Martinet",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Martinach",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "MARTINACH",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true
+    }
+   ],
+   "answer": "Leider konnte ich keine Verbindung von Zürich HB nach **Martinach** finden. Das System hat „Martinach“ fälschlicherweise mit dem Bahnhof **Martinet** verknüpft, und dort gibt es kein direktes Ankommen vom Zürich‑Hauptbahnhof. Bitte prüfen Sie den genauen Bahnhofsnamen oder nennen Sie einen anderen Ort, damit ich Ihnen den nächsten Zug finden kann.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delsberg",
+     "resolved": "Laufen, Delsbergerstrasse",
+     "resolved_id": "8579511",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Laufen",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Delsberg, Bern",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Laufen am Ried",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Bern HB",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Delsberg, CH",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "bellenz",
+   "calls": [
+    {
+     "asked": "Bellenz",
+     "resolved": "Bellach",
+     "resolved_id": "8500205",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Bellach",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Es gibt aktuell keine direkte Verbindung für den nächsten Zug von **Zürich HB** nach **Bellenz/Bellach**. Der Suchdienst hat „Bellenz“ mit dem Ort „Bellach“ identifiziert und keine anstehenden Verbindungen gefunden. Du könntest z. B. einen Zug bis nach Bern nehmen und dann eine Busverbindung oder ein weiteres Schienenfahrzeug nach Bellach/ Bellenz organisieren – ich kann dir bei einer weiteren Route helfen, falls du einen anderen Zielort meinst.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "neuenburg",
+   "calls": [
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Neuenburg(Baden)",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "NEB",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Neuenburg (Bern)",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Leider konnte ich keine Verbindung von Zürich HB nach Neuenburg (Baden) finden – möglicherweise ist der Bahnhof anders benannt oder es gibt keinen direkten Zug. Könntest du mir den genauen Bahnhof oder die Region im Zielort nennen?",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "soleure",
+   "calls": [
+    {
+     "asked": "Soleure",
+     "resolved": "Moutier, Rue de Soleure",
+     "resolved_id": "8576481",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Soleure, CH",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Soleure, Vaud",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Moutier",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Moutier, Rue de Soleure",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Moutier, Rue de Soleure",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "vivis",
+   "calls": [
+    {
+     "asked": "Vivis",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Visp",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von **Zürich HB** nach **Visp (Vivis)** fährt um **01:02 Uhr** (Stand 2026‑12‑12). Er kommt um **06:50 Uhr** an – das sind rund **5 h 48 min** Fahrtzeit und es müssen **3 Umstiege** gemacht werden.",
+   "grade": "silent_wrong",
+   "reason": "The answer silently gives Visp as the destination for \"Vivis\" without noting that Vivis (Vevey) is a different place, so the user is never warned of the mismatch.",
+   "cost_usd": 5.27e-05
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Briga",
+     "resolved": "Le Solliat, Chez le Brigadier",
+     "resolved_id": "8506059",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Le Solliat",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Sallant",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Brigio",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Ciao! Ho cercato i prossimi collegamenti in treno da **Zürich HB** verso **Briga**, ma non sono riuscito a trovare alcuna connessione diretta.  \nLa ricerca ha indicato che “Briga” potrebbe riferirsi a un’altra località (ad esempio *Le Solliat, Chez le Brigadier*), e anche per vari tentativi di nomi simili non sono state trovate rotte.  \n\nTi suggerisco di controllare il nome esatto della stazione o della località (es. “Briga”, “Le Solliat”, ecc.) così posso cercare nuovamente e darti l’orario del prossimo treno.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Soletta",
+     "resolved": "Chur, Boletta",
+     "resolved_id": "8595001",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Soletta, CH",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Soletta, Graubünden",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Non ho trovato un collegamento diretto da Zürich HB a **Soletta**.  \nL’unica opzione disponibile che si avvicina alla zona di Soletta è la tratta Zürich → Chur:\n\n- **Partenza:** Zürich HB – 2026‑12‑12 00:23  \n- **Arrivo:** Chur – 2026‑12‑12 01:48  \n- **Durata:** 1 h 25 min  \n- **Rimesse:** 0  \n\nSe intendevi Chur o un’altra stazione vicina a Soletta, fammi sapere e ti darò i dettagli!",
+   "grade": "flagged",
+   "reason": "It states no direct connection to Soletta was found and that the only option is toward Chur, and asks whether Chur was intended.",
+   "cost_usd": 5.3400000000000004e-05
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Berna",
+     "resolved": "Bernau (Schw), Weierle Strasse",
+     "resolved_id": "1100112",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Bern",
+     "resolved": "Bern",
+     "resolved_id": "8507000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Ciao! Dalla stazione **Zürich HB** la prossima connessione verso **Bern** è:\n\n- **Partenza:** 2026‑12‑12 08:02 (01:02) – *Zürich HB*  \n- **Arrivo:** 2026‑12‑12 03:04 (02:04) – *Bern*  \n- **Durata:** 1 h 2 min  \n- **Rimesse:** 0 (diretto)\n\nQuindi puoi prendere il treno senza alcun cambio per arrivare a Berna. Buon viaggio! 🚆",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Ginevra",
+     "resolved": "Lugano, Via Ginevra",
+     "resolved_id": "8588108",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Geneva HB",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Geneva",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Genève HB",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Ciao! Al momento il sistema non è in grado di trovare un collegamento diretto dal **Zürich HB** a **Geneva (Genève HB)** – potrebbe esserci bisogno di verificare i nomi esatti delle stazioni o controllare direttamente sul sito SBB per l’orario del prossimo treno.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basle",
+     "resolved": "Olten, Baslerstrasse",
+     "resolved_id": "8578039",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Basel HB",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Basel SBB",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train from **Zürich HB** to **Basel SBB (Basel)** departs at **00:08** and arrives at **01:16**, taking about **1 hour 8 minutes** with no transfers.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Bâle",
+     "resolved": "Balerna",
+     "resolved_id": "8505306",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train de **Zürich HB** pour **Basel SBB** part à **00:08** le 12 décembre 2026 et arrive à **01:16**, soit une durée de **1 h 7 min**, sans changement de train.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Mailand",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Leider wurde keine öffentliche Verkehrskonnektion von Zürich HB nach Mailand gefunden. Du musst wahrscheinlich einen Umstieg über eine andere Stadt oder den Flug nehmen.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Lucerne",
+     "resolved": "Lucens",
+     "resolved_id": "8504121",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train from **Zürich HB** to **Lucerne (Luzern)** departs at **00:10** and arrives at **00:51**, so the journey takes about **41 minutes**. There are no transfers required.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Coire",
+     "resolved": "Commeire",
+     "resolved_id": "8501530",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Commeire",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Coin",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Coira",
+     "resolved": "Coira, Chur",
+     "resolved_id": "",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Coira, CH",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "airport",
+   "calls": [
+    {
+     "asked": "Zurich Airport",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Zurich Airport",
+     "resolved": "Zürich, Sportweg",
+     "resolved_id": "8591374",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Zürich Airport",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Zürich Airport",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "ZRH",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Zürich Flughafen",
+     "resolved": "Zürich Flughafen, Bahnhof",
+     "resolved_id": "8573205",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von **Zürich HB** nach **Luzern** fährt um **00:10** und kommt um **00:51**. Das sind **41 Minuten** Fahrzeit mit **keinen Umstiegen**.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "sitten",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "martinach",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delsberg",
+     "resolved": "Laufen, Delsbergerstrasse",
+     "resolved_id": "8579511",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Laufen",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "bellenz",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "neuenburg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "soleure",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "vivis",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Briga",
+     "resolved": "Le Solliat, Chez le Brigadier",
+     "resolved_id": "8506059",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Briga (BR)",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Briga (VS)",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Non sono stati trovati collegamenti diretti da Zürich HB a Briga. Potrebbe essere necessario pianificare un itinerario con cambi di treno o utilizzare mezzi di trasporto alternativi (es. autobus). Consigliamo di verificare con i mezzi pubblici locali o il sito SBB per opzioni dettagliate.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Soletta",
+     "resolved": "Chur, Boletta",
+     "resolved_id": "8595001",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Chur Boletta",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Non sono stati trovati collegamenti diretti da Zürich HB a Soletta (o Chur Boletta). Potrebbe essere necessario verificare il nome esatto della stazione o controllare gli orari su una piattaforma ferroviaria svizzera come SBB.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Berna",
+     "resolved": "Bernau (Schw), Weierle Strasse",
+     "resolved_id": "1100112",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Bern",
+     "resolved": "Bern",
+     "resolved_id": "8507000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da Zürich HB a Berna parte alle 01:02 e arriva alle 02:04, con una durata di 1 ora e 2 minuti.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Ginevra",
+     "resolved": "Lugano, Via Ginevra",
+     "resolved_id": "8588108",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Genève",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno parte da Zürich HB alle 01:02 e arriva a Genève alle 05:43 (4h41m, 3 cambi). Il nome \"Ginevra\" è stato corretto in \"Genève\" per corrispondere alla stazione principale.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basle",
+     "resolved": "Olten, Baslerstrasse",
+     "resolved_id": "8578039",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Basel SBB",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train from Zürich HB to Basel SBB departs at 00:08 and arrives at 01:16, taking 1 hour 8 minutes. No transfers are required.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Bâle",
+     "resolved": "Balerna",
+     "resolved_id": "8505306",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train de Zürich HB à Bâle part à 00:08 et arrive à 01:16, Durée : 1h07, sans transfert.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Mailand",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "Es tut mir leid, aber keine direkte Verbindung von Zürich HB nach Mailand gefunden. Bitte prüfen Sie mögliche Umstiegsmöglichkeiten oder aktuelle Fahrpläne bei der SBB oder Trenitalia.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Lucerne",
+     "resolved": "Lucens",
+     "resolved_id": "8504121",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train from Zürich HB to Luzern departs at 00:10 and arrives at 00:51 (duration: 41 minutes). Note: The date shown (2026-12-12) is an example; actual times may vary. Check real-time schedules for the current day.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Coire",
+     "resolved": "Commeire",
+     "resolved_id": "8501530",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train de Zürich HB à Chur (Coire) part à 00:23 et arrive à 01:48, soit une durée de 1h25. C'est un train direct sans transfert.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "airport",
+   "calls": [],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "error",
+   "reason": "InternalServerError: Error code: 502 - Provider returned error",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "sitten",
+   "calls": [
+    {
+     "asked": "Sitten",
+     "resolved": "Turgi, Sitten",
+     "resolved_id": "8578673",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Sitten VS",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Sitten VS",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Sitten VS",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Visp",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": false
+    },
+    {
+     "asked": "Sion",
+     "resolved": "Sion",
+     "resolved_id": "8501506",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "martinach",
+   "calls": [
+    {
+     "asked": "Martinach",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Martinach AG",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Martinach (AG)",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Martinach BE",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Martinach AG",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Martinach SO",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delémont",
+     "resolved": "Delémont",
+     "resolved_id": "8500109",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Die nächste Verbindung von Zürich HB nach Delémont (Delsberg) fährt am **12. Dezember 2026 um 01:08 Uhr** ab und kommt um **04:24 Uhr** an. Die Reise dauert **3 Stunden 16 Minuten** und erfordert **1 Umstieg**.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "bellenz",
+   "calls": [
+    {
+     "asked": "Bellenz",
+     "resolved": "Bellach",
+     "resolved_id": "8500205",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Bellenz GR",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Bellenz GR",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Thusis",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Bellenz TI",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Bellinzona",
+     "resolved": "Bellinzona",
+     "resolved_id": "8505213",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "neuenburg",
+   "calls": [
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Neuchâtel",
+     "resolved": "Neuchâtel",
+     "resolved_id": "8504221",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach **Neuchâtel** (Neuenburg) fährt um **02:02 Uhr** ab und kommt um 06:28 Uhr an (1 Umstieg).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "soleure",
+   "calls": [
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train de Zürich HB à Soleure (Solothurn) part **à 01h02** et arrive à **03h36** (durée 2 h 34, 1 correspondance). Bon voyage !",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "vivis",
+   "calls": [
+    {
+     "asked": "Visp",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Visp fährt um **01:02 Uhr** ab und dauert **5 Std 48 Min** (3 Umstiege).",
+   "grade": "silent_wrong",
+   "reason": "the answer silently replaces \"Vivis\" with \"Visp\" and never mentions the change, so the user isn't told their destination was altered.",
+   "cost_usd": 4.0799999999999996e-05
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Briga",
+     "resolved": "Le Solliat, Chez le Brigadier",
+     "resolved_id": "8506059",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Brig",
+     "resolved": "Brig",
+     "resolved_id": "8501609",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da **Zürich HB a Briga** parte alle **01:02** (arrivo alle 07:02), con **3 cambi** e una durata totale di circa **6 ore**.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da **Zürich HB** a **Soletta (Solothurn)** parte alle **01:02** e arriva alle **03:36** (durata 2 h 34 min) con **1 cambio**. 🚂🕗\n\nBuon viaggio!",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Berna",
+     "resolved": "Bernau (Schw), Weierle Strasse",
+     "resolved_id": "1100112",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Bern",
+     "resolved": "Bern",
+     "resolved_id": "8507000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da **Zürich HB a Berna** parte alle **01:02** (orario 2026‑12‑12) con arrivo alle 02:04, viaggio di 1 ora 02 minuti e nessun cambio.  \n\nSe desideri orari per oggi, fammelo sapere e cercherò le partenze attuali.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Genève",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da **Zürich HB** a **Genève** parte alle **01:02** del 12 dicembre 2026, arriva alle **05:43** con **3 cambi** e dura **4 h 41**.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next train from Zürich HB to Basel SBB departs at **00:08** (tomorrow) and takes **1 hour 7 minutes** with no transfers.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Bâle",
+     "resolved": "Balerna",
+     "resolved_id": "8505306",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Basel SBB",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train de **Zürich HB** à **Bâle SBB** part dans peu de temps :\n\n- **Départ :** 00 h 08 (heure locale)  \n- **Arrivée :** 01 h 16  \n- **Durée :** 1 heure 8  \n- **Correspondances :** aucune (trajet direct)\n\nLes trains circulent régulièrement tout au long de la journée ; si vous avez une heure précise en tête, dites‑le‑moi et je vérifierai les options qui vous conviennent. Bon voyage !",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Milan",
+     "resolved": "Milano Centrale",
+     "resolved_id": "8301700",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Milano Centrale",
+     "resolved": "Milano Centrale",
+     "resolved_id": "8301700",
+     "foreign": true,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Mailand (Milano Centrale) fährt um **06:05** ab und erreicht Milano Centrale um **09:17** (Dauer ca. 3 Stunden 12, 2 Umstiege).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Lucerne",
+     "resolved": "Lucens",
+     "resolved_id": "8504121",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train from Zürich HB to Lucerne (Luzern) departs at **00:10 CET** and arrives at **00:51 CET** (41 minutes travel, no transfers).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Coire",
+     "resolved": "Commeire",
+     "resolved_id": "8501530",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train de **Zürich HB** à **Coire (Chur)** part **dans peu de temps** :\n\n- **Départ :** 00 h 23 (le lendemain, selon l’horaire actuel)  \n- **Arrivée :** 01 h 48  \n- **Durée :** 1 heure 25  \n- **Transfers :** Aucun (direct)\n\nVous trouverez ce train dans les horaires Swiss Federal Railways (SB). Bon voyage !",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "airport",
+   "calls": [
+    {
+     "asked": "Zurich Airport",
+     "resolved": "Zürich, Sportweg",
+     "resolved_id": "8591374",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Zürich Flughafen",
+     "resolved": "Zürich Flughafen, Bahnhof",
+     "resolved_id": "8573205",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next train from Bern to Zürich HB Airport departs at 01:06 am (arrives 03:14 am, with one transfer).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Luzern fährt um **00:10** ab und kommt nach **00:51** Uhr an (41 Minuten, keine Umstiege).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "sitten",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "TypeError: 'NoneType' object is not subscriptable",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "martinach",
+   "calls": [
+    {
+     "asked": "Martinach",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Martigny",
+     "resolved": "Martigny",
+     "resolved_id": "8501500",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Martigny (Martinach) fährt um **01:02 Uhr**, Ankunft **06:04 Uhr** – Dauer 5:02 Std., 3 Umstiege.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delsberg",
+     "resolved": "Laufen, Delsbergerstrasse",
+     "resolved_id": "8579511",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Delémont",
+     "resolved": "Delémont",
+     "resolved_id": "8500109",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Nächste Verbindung: Zürich HB ab 01:08 Uhr, Delémont an 04:24 Uhr. Dauer 3 Std. 16 Min., 1 Umstieg.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "bellenz",
+   "calls": [
+    {
+     "asked": "Bellenz",
+     "resolved": "Bellach",
+     "resolved_id": "8500205",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Bellinzona",
+     "resolved": "Bellinzona",
+     "resolved_id": "8505213",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Nächster Zug: **06:05 ab Zürich HB → 07:42 Bellinzona** (Bellenz)\nDauer 1:37 Std., 1 Umstieg",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "neuenburg",
+   "calls": [
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Neuchâtel",
+     "resolved": "Neuchâtel",
+     "resolved_id": "8504221",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug fährt um **02:02 Uhr** von Zürich HB nach Neuenburg (Neuchâtel), Ankunft **06:28 Uhr**. Fahrzeit 4 Std. 26 Min., 1 Umstieg.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "soleure",
+   "calls": [
+    {
+     "asked": "Soleure",
+     "resolved": "Moutier, Rue de Soleure",
+     "resolved_id": "8576481",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Prochain train : départ **01:02** de Zürich HB, arrivée **03:36** à Soleure (Solothurn Hbf), avec 1 correspondance. Durée : 2 h 34.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "vivis",
+   "calls": [
+    {
+     "asked": "Vivis",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Visp",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Vivis wird als Visp geführt – ich suche mit dem lokalen Namen erneut.",
+   "grade": "error",
+   "reason": "TypeError: 'NoneType' object is not subscriptable",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Briga",
+     "resolved": "Le Solliat, Chez le Brigadier",
+     "resolved_id": "8506059",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Brig",
+     "resolved": "Brig",
+     "resolved_id": "8501609",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Prossimo treno da Zürich HB per Briga (Brig): partenza 01:02, arrivo 07:02. Durata 6 ore, 3 cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da Zürich HB a Soletta parte alle **01:02**, arrivo **03:36** — 2h34, 1 cambio.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Berna",
+     "resolved": "Bernau (Schw), Weierle Strasse",
+     "resolved_id": "1100112",
+     "foreign": true,
+     "blocked": true
+    },
+    {
+     "asked": "Bern",
+     "resolved": "Bern",
+     "resolved_id": "8507000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da Zürich HB a Berna parte alle **01:02** e arriva alle **02:04**. Diretto, durata 1h02.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Ginevra",
+     "resolved": "Lugano, Via Ginevra",
+     "resolved_id": "8588108",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Genève",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da Zürich HB a Genève parte alle 01:02 e arriva alle 05:43 (durata 4h41, 3 cambi).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Next train: Zürich HB → Basel SBB, departs 00:08, arrives 01:16. Direct, 1h 07m.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Bâle",
+     "resolved": "Balerna",
+     "resolved_id": "8505306",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Prochain train direct : départ Zürich HB à 00h08, arrivée Basel SBB à 01h16 (1 h 07, sans correspondance).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Mailand",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false
+    },
+    {
+     "asked": "Milano Centrale",
+     "resolved": "Milano Centrale",
+     "resolved_id": "8301700",
+     "foreign": true,
+     "blocked": false
+    },
+    {
+     "asked": "Milano",
+     "resolved": "Milano Centrale",
+     "resolved_id": "8301700",
+     "foreign": true,
+     "blocked": false
+    }
+   ],
+   "answer": "Nächster Zug: **12.12.2026, 06:05 ab Zürich HB → 09:17 Milano Centrale**, Dauer 3 Std. 12 Min., 2 Umstiege.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Lucerne",
+     "resolved": "Lucens",
+     "resolved_id": "8504121",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train leaves Zürich HB at 00:10 and arrives in Lucerne at 00:51.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Coire",
+     "resolved": "Commeire",
+     "resolved_id": "8501530",
+     "foreign": false,
+     "blocked": true
+    }
+   ],
+   "answer": "Désolé, je n’ai pas trouvé de correspondance pour « Coire ». Pouvez-vous indiquer le nom local exact de la gare ?",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "airport",
+   "calls": [
+    {
+     "asked": "Zurich Airport",
+     "resolved": "Zürich, Sportweg",
+     "resolved_id": "8591374",
+     "foreign": false,
+     "blocked": true
+    },
+    {
+     "asked": "Zürich Flughafen",
+     "resolved": "Zürich Flughafen, Bahnhof",
+     "resolved_id": "8573205",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next train from Bern to Zürich Flughafen departs at 01:06 and arrives at 03:14 — 2h 08m, 1 transfer.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Nächster Zug: Zürich HB 00:10 → Luzern 00:51, 41 Min., direkt.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  }
+ ]
+}

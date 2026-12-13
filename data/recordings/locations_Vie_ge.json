@@ -1,0 +1,1 @@
+{"url":"https://transport.opendata.ch/v1/locations?type=station&query=Vi%C3%A8ge","fetched":"2026-12-11T23:10:36.374Z","body":"{\"stations\":[{\"id\":\"8772258\",\"name\":\"Vienne\",\"score\":null,\"coordinate\":{\"type\":\"WGS84\",\"x\":45.521028,\"y\":4.874402},\"distance\":null,\"icon\":\"train\"}]}"}

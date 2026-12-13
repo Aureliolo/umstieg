@@ -1,0 +1,1 @@
+{"url":"https://transport.opendata.ch/v1/locations?type=station&query=Basilea","fetched":"2026-12-11T23:04:35.533Z","body":"{\"stations\":[{\"id\":\"8511123\",\"name\":\"Lugano, Stazione\\/Via Basilea\",\"score\":null,\"coordinate\":{\"type\":\"WGS84\",\"x\":46.00363,\"y\":8.946771},\"distance\":null,\"icon\":\"bus\"}]}"}

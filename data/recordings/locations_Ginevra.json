@@ -1,0 +1,1 @@
+{"url":"https://transport.opendata.ch/v1/locations?type=station&query=Ginevra","fetched":"2026-12-11T23:03:36.008Z","body":"{\"stations\":[{\"id\":\"8588108\",\"name\":\"Lugano, Via Ginevra\",\"score\":null,\"coordinate\":{\"type\":\"WGS84\",\"x\":46.007886,\"y\":8.952592},\"distance\":null,\"icon\":\"bus\"}]}"}

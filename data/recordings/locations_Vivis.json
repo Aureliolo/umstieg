@@ -1,0 +1,1 @@
+{"url":"https://transport.opendata.ch/v1/locations?type=station&query=Vivis","fetched":"2026-12-11T23:13:32.650Z","body":"{\"stations\":[{\"id\":\"8501605\",\"name\":\"Visp\",\"score\":null,\"coordinate\":{\"type\":\"WGS84\",\"x\":46.294026,\"y\":7.881468},\"distance\":null,\"icon\":\"train\"}]}"}

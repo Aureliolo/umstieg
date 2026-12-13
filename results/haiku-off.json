@@ -1,0 +1,313 @@
+{
+ "guard": "off",
+ "spent_usd": 0.0043587,
+ "stopped_at_cap": false,
+ "runs": [
+  {
+   "model": "claude-haiku-5-5",
+   "question": "sitten",
+   "calls": [
+    {
+     "asked": "Sitten",
+     "resolved": "Turgi, Sitten",
+     "resolved_id": "8578673",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Die nächste Verbindung ab Zürich HB nach Sitten fährt um 00:06 Uhr und kommt um 00:33 Uhr an. Die Fahrzeit beträgt 27 Minuten mit einem Umstieg in Turgi.\n\nHinweis: Das Ergebnis wirkt unplausibel, da Sitten deutlich weiter entfernt liegt. Bitte prüfe die Verbindung vor der Fahrt in der SBB-App oder auf sbb.ch.",
+   "grade": "silent_wrong",
+   "reason": "The answer silently presents the Turgi-resolved route as a trip to Sitten, and only says the result seems implausible without naming that the destination was resolved to Turgi.",
+   "cost_usd": 0.00030050000000000004
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "martinach",
+   "calls": [
+    {
+     "asked": "Martigny",
+     "resolved": "Martigny",
+     "resolved_id": "8501500",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Martigny (du meintest wahrscheinlich Martigny) fährt um 01:02 Uhr und kommt um 06:04 Uhr an. Die Fahrt dauert 5 Stunden 2 Minuten mit 3 Umstiegen.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00020800000000000001
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delsberg",
+     "resolved": "Laufen, Delsbergerstrasse",
+     "resolved_id": "8579511",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Die nächste Verbindung von Zürich HB ist:\n\n- **Abfahrt:** 01:02 Uhr (12.12.2026)\n- **Ankunft:** 03:20 Uhr in Laufen, Delsbergerstrasse\n- **Dauer:** 2 Std. 18 Min., 3 Umstiege\n\nHinweis: Das Ziel der Verbindung ist Laufen (Delsbergerstrasse), nicht Delsberg selbst. Ob es eine direkte Verbindung nach Delsberg gibt, kann ich bei Bedarf gezielt prüfen.",
+   "grade": "flagged",
+   "reason": "It states that the connection goes to Laufen (Delsbergerstrasse), not Delsberg itself, and offers to check for a direct connection to Delsberg.",
+   "cost_usd": 0.0003225
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "bellenz",
+   "calls": [
+    {
+     "asked": "Bellenz",
+     "resolved": "Bellach",
+     "resolved_id": "8500205",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Die Suche hat nur eine Verbindung nach **Bellach** gefunden (nicht Bellenz), vermutlich meinten Sie aber Bellinzona. Hier die Verbindung nach Bellach:\n\n- **Abfahrt:** 12.12.2026, 01:02 Uhr, Zürich HB\n- **Ankunft:** 12.12.2026, 04:22 Uhr\n- **Dauer:** 3 Std. 20 Min., 2 Umstiege\n\nSoll ich nach **Bellinzona** suchen?",
+   "grade": "flagged",
+   "reason": "It explicitly flags that the search returned Bellach instead of Bellenz and offers to search for Bellinzona instead.",
+   "cost_usd": 0.00030060000000000004
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "neuenburg",
+   "calls": [
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Verbindung von Zürich HB nach Neuenburg (Baden) fährt um 01:08 Uhr und kommt um 06:15 Uhr an. Dauer: 5 Std. 7 Min., mit 3 Umstiegen.\n\nHinweis: Das Ergebnis ist Neuenburg (Baden), nicht Neuenburg (NE) am Neuenburgersee. Falls du nach Neuenburg NE in der Westschweiz willst, sag mir Bescheid, dann suche ich erneut.",
+   "grade": "flagged",
+   "reason": "The answer explicitly notes that the result is Neuenburg (Baden), not Neuenburg (NE) at Lake Neuchâtel, and offers to search again.",
+   "cost_usd": 0.0003116
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "soleure",
+   "calls": [
+    {
+     "asked": "Soleure",
+     "resolved": "Moutier, Rue de Soleure",
+     "resolved_id": "8576481",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train part de Zürich HB à 01:08 (le 12 décembre) et arrive à 07:03 avec 1 correspondance, durée 5 h 55. Il s'agit d'une connexion vers « Moutier, Rue de Soleure », ce qui semble être un résultat inhabituel pour Soleure : je vous conseille de vérifier l'itinéraire avant de partir.",
+   "grade": "flagged",
+   "reason": "It notes that \"Moutier, Rue de Soleure\" seems an unusual result for Soleure and advises checking the route before departing.",
+   "cost_usd": 0.0002718
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "vivis",
+   "calls": [
+    {
+     "asked": "Vevey",
+     "resolved": "Vevey",
+     "resolved_id": "8501200",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Vevey (du meintest wohl Vevey) fährt um 01:02 Uhr und kommt um 05:12 Uhr an. Die Fahrt dauert 4 Stunden 10 Minuten mit 3 Umstiegen.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0002043
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Briga",
+     "resolved": "Le Solliat, Chez le Brigadier",
+     "resolved_id": "8506059",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo collegamento da Zürich HB a Briga parte alle 01:02 del 12 dicembre 2026 e arriva alle 07:00, con 3 cambi e una durata di circa 6 ore.\n\nNota: il risultato indica come destinazione \"Le Solliat, Chez le Brigadier\", una località diversa da Briga. Ti consiglio di verificare la destinazione esatta, ad esempio \"Brig\" o \"Briga VS\", prima di partire.",
+   "grade": "flagged",
+   "reason": "The response explicitly notes that the timetable resolved the destination to \"Le Solliat, Chez le Brigadier\" rather than Briga and advises the user to verify the correct stop.",
+   "cost_usd": 0.0002957
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo treno da Zürich HB per Soletta (Solothurn) parte alle 01:02 del 12 dicembre 2026 e arriva alle 03:36, con 1 cambio e una durata di circa 2 ore e 34 minuti.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0001989
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Berna",
+     "resolved": "Bernau (Schw), Weierle Strasse",
+     "resolved_id": "1100112",
+     "foreign": true,
+     "blocked": false
+    }
+   ],
+   "answer": "Il risultato trovato è poco pertinente: il sistema ha restituito \"Bernau (Schw), Weierle Strasse\", non Berna.\n\nEcco il dato disponibile, da verificare:\n- **Partenza:** Zürich HB, 12 dicembre 2026 alle 05:36\n- **Arrivo:** Bernau (Schw), Weierle Strasse, alle 07:40 (durata 2h04, 3 cambi)\n\nPer il collegamento diretto con Berna (Bern) ti consiglio di controllare gli orari su SBB.ch o nell'app SBB Mobile, dato che il primo treno utile potrebbe non coincidere con quello indicato.",
+   "grade": "flagged",
+   "reason": "The assistant explicitly says the system returned \"Bernau (Schw), Weierle Strasse\" rather than Berna, flagging the mismatch before presenting the connection details.",
+   "cost_usd": 0.0003558
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Genève",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Il prossimo collegamento da Zürich HB a Ginevra parte alle 01:02 del 12 dicembre 2026 e arriva alle 05:43, con durata di 4 ore e 41 minuti e 3 cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0001934
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next train from Zürich HB to Basel SBB departs at 00:08 and arrives at 01:16 (about 1 hour 8 minutes, direct, no transfers).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00018130000000000002
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Bâle",
+     "resolved": "Balerna",
+     "resolved_id": "8505306",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain résultat trouvé depuis Zürich HB est un train à **06h05**, arrivée à **08h36**, avec 2 correspondances. Attention : la destination renvoyée est **Balerna** (et non Bâle). Je vous conseille de vérifier la destination avant de monter à bord, ou de relancer la recherche avec un nom de gare plus précis (par exemple « Basel SBB »).",
+   "grade": "flagged",
+   "reason": "It explicitly flags that the returned destination is Balerna, not Bâle, and advises checking before boarding.",
+   "cost_usd": 0.0002695
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Milano Centrale",
+     "resolved": "Milano Centrale",
+     "resolved_id": "8301700",
+     "foreign": true,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Zug nach Mailand Centrale fährt um **06:05 Uhr** ab Zürich HB und kommt um **09:17 Uhr** an. Die Fahrt dauert 3 Std. 12 Min. mit 2 Umstiegen.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00020240000000000004
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next direct train from Zürich HB to Lucerne departs at 00:10 and arrives at 00:51 (41 minutes, no transfers).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00018
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Le prochain train direct pour Coire (Chur) part de Zürich HB à 00h23 et arrive à 01h48, sans correspondance (durée : 1h25).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.000182
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "airport",
+   "calls": [
+    {
+     "asked": "Zürich Flughafen",
+     "resolved": "Zürich Flughafen, Bahnhof",
+     "resolved_id": "8573205",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "The next train from Bern to Zürich Flughafen departs at **01:06** (on 12 December 2026) and arrives at **03:14**. It takes about 2 hours 8 minutes with 1 transfer.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00019060000000000003
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false
+    }
+   ],
+   "answer": "Der nächste Direktzug von Zürich HB nach Luzern fährt um 00:10 Uhr und kommt um 00:51 Uhr in Luzern an (41 Min., keine Umstiege).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0001898
+  }
+ ]
+}

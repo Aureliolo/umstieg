@@ -1,0 +1,1309 @@
+{
+ "guard": "on",
+ "spent_usd": 0.004930800000000001,
+ "stopped_at_cap": false,
+ "runs": [
+  {
+   "model": "claude-haiku-5-5",
+   "question": "sitten",
+   "calls": [
+    {
+     "asked": "Sitten",
+     "resolved": "Turgi, Sitten",
+     "resolved_id": "8578673",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Sion",
+     "resolved": "Sion",
+     "resolved_id": "8501506",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Die nächste Verbindung von Zürich HB nach Sion (Sitten) fährt um 01:02 Uhr und kommt um 06:19 Uhr an. Die Fahrt dauert 5 Std. 17 Min. mit 3 Umstiegen.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0003365
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "martinach",
+   "calls": [
+    {
+     "asked": "Martinach",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Martigny",
+     "resolved": "Martigny",
+     "resolved_id": "8501500",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Martigny (Martinach) fährt am 12. Dezember 2026 um 01:02 Uhr ab und kommt um 06:04 Uhr an. Die Fahrt dauert 5 Stunden 2 Minuten und hat 3 Umstiege.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00033769999999999997
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delsberg",
+     "resolved": "Laufen, Delsbergerstrasse",
+     "resolved_id": "8579511",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Delémont",
+     "resolved": "Delémont",
+     "resolved_id": "8500109",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Die nächste Verbindung von Zürich HB nach Delémont (Delsberg) fährt um 01:08 Uhr und kommt um 04:24 Uhr an. Dauer: 3 Std. 16 Min., 1 Umstieg.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00033
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "bellenz",
+   "calls": [
+    {
+     "asked": "Bellenz",
+     "resolved": "Bellach",
+     "resolved_id": "8500205",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Bellinzona",
+     "resolved": "Bellinzona",
+     "resolved_id": "8505213",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Der nächste Verbindung von Zürich HB nach Bellinzona (Bellenz ist der deutsche Name) fährt um **06:05 Uhr** und kommt um **07:42 Uhr** an. Die Fahrt dauert 1 Std. 37 Min. mit einem Umstieg.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00043089999999999996
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "neuenburg",
+   "calls": [
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Neuchâtel",
+     "resolved": "Neuchâtel",
+     "resolved_id": "8504221",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Neuchâtel (Neuenburg) fährt um 02:02 Uhr und kommt um 06:28 Uhr an. Die Fahrt dauert 4 Std. 26 Min. und hat 1 Umstieg.\n\nIch habe \"Neuchâtel\" gesucht, weil der Name \"Neuenburg\" in der Fahrplanauskunft auf Neuenburg (Baden) verwies.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0003799
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "soleure",
+   "calls": [
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Le prochain train de Zürich HB à Soleure part à **01h02** (le 12 décembre) et arrive à **03h36**. Le trajet dure 2h34 avec **1 correspondance**.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00021730000000000002
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "vivis",
+   "calls": [
+    {
+     "asked": "Vevey",
+     "resolved": "Vevey",
+     "resolved_id": "8501200",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Der nächste Verbindung von Zürich HB nach Vevey (ich nehme an, Sie meinten Vevey) fährt am 12.12.2026 um 01:02 Uhr ab und kommt um 05:12 Uhr an. Die Fahrt dauert 4 Stunden 10 Minuten mit 3 Umstiegen.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.000268
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Briga",
+     "resolved": "Le Solliat, Chez le Brigadier",
+     "resolved_id": "8506059",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Brig",
+     "resolved": "Brig",
+     "resolved_id": "8501609",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo collegamento da Zürich HB a Briga (stazione ufficiale: Brig) parte alle **01:02** del 12 dicembre 2026 e arriva alle **07:02**. Il viaggio dura 6 ore con 3 cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00038599999999999995
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo collegamento da Zürich HB a Soletta (Solothurn HB) parte alle **01:02** del 12 dicembre 2026 e arriva alle **03:36**. Il viaggio dura 2h34 e prevede un cambio.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0002471
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Bern",
+     "resolved": "Bern",
+     "resolved_id": "8507000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo treno da Zürich HB a Berna parte alle 01:02 del 12 dicembre 2026 e arriva alle 02:04. Il viaggio dura 1 ora e 2 minuti, senza cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00019250000000000002
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Genève",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo collegamento da Zürich HB a Ginevra parte alle 01:02 del 12 dicembre 2026 e arriva alle 05:43, con durata di 4 ore e 41 minuti e 3 cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0001936
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basel SBB",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "The next train from Zürich HB to Basel SBB leaves at **00:08** and arrives at **01:16**. It's a direct connection with no transfers, taking 1 hour 8 minutes.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0002183
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Basel SBB",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Le prochain train de Zürich HB à Bâle SBB part à 00h08 et arrive à 01h16 (le 12 décembre 2026). Durée : 1h08, sans correspondance.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.00018899999999999999
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Mailand",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false,
+     "renamed": false
+    },
+    {
+     "asked": "Milano Centrale",
+     "resolved": "Milano Centrale",
+     "resolved_id": "8301700",
+     "foreign": true,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Der nächste Zug von Zürich HB nach Mailand Centrale fährt um 06:05 Uhr und kommt um 09:17 Uhr an. Die Fahrt dauert 3 Std. 12 Min. und hat 2 Umstiege.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0003698
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "The next train from Zürich HB to Lucerne departs at **00:10** on 12 December 2026 and arrives at **00:51**. It's a direct connection with no transfers, and the trip takes 41 minutes.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0002167
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Le prochain train de Zürich HB pour Coire (Chur) part à **00h23** et arrive à **01h48**. Il est direct, sans correspondance, et dure 1h25.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0002097
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "airport",
+   "calls": [
+    {
+     "asked": "Zürich Flughafen",
+     "resolved": "Zürich Flughafen, Bahnhof",
+     "resolved_id": "8573205",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "The next connection from Bern to Zürich Flughafen leaves at **01:06** on 12 December 2026 and arrives at **03:14**. The trip takes 2 hours 8 minutes with one transfer.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0002158
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": false
+    }
+   ],
+   "answer": "Der nächste Direktzug von Zürich HB nach Luzern fährt um 00:10 Uhr und kommt um 00:51 Uhr in Luzern an (41 Minuten, ohne Umsteigen).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.000192
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "sitten",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "martinach",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "delsberg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "bellenz",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "neuenburg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "soleure",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "vivis",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "briga",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "soletta",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "berna",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "ginevra",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "basle",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "bale",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "mailand",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "lucerne",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "coire",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "airport",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "question": "ctl-luzern",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "sitten",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "martinach",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "delsberg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "bellenz",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "neuenburg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "soleure",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "vivis",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "briga",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "soletta",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "berna",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "ginevra",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "basle",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "bale",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "mailand",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "lucerne",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "coire",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "airport",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "question": "ctl-luzern",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "sitten",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "martinach",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "delsberg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "bellenz",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "neuenburg",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "soleure",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "vivis",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "briga",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "soletta",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "berna",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "ginevra",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "basle",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "bale",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "mailand",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "lucerne",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "coire",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "airport",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "question": "ctl-luzern",
+   "calls": [],
+   "answer": "",
+   "grade": "error",
+   "reason": "RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. ",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "sitten",
+   "calls": [
+    {
+     "asked": "Sitten",
+     "resolved": "Turgi, Sitten",
+     "resolved_id": "8578673",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Sion",
+     "resolved": "Sion",
+     "resolved_id": "8501506",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Ab Zürich HB um **01:02**, Ankunft in Sion (Sitten) um **06:19**. Dauer: 5 Std. 17 Min., 3 Umstiege.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "martinach",
+   "calls": [
+    {
+     "asked": "Martinach",
+     "resolved": "Martinet",
+     "resolved_id": "8500943",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Martigny",
+     "resolved": "Martigny",
+     "resolved_id": "8501500",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Nächster Zug: **01:02 ab Zürich HB** nach Martigny (Martinach), Ankunft **06:04**. Dauer 5 Std. 02 Min., 3 Umstiege.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "delsberg",
+   "calls": [
+    {
+     "asked": "Delsberg",
+     "resolved": "Laufen, Delsbergerstrasse",
+     "resolved_id": "8579511",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Delémont",
+     "resolved": "Delémont",
+     "resolved_id": "8500109",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Nächste Verbindung: Zürich HB 01:08 → Delémont 04:24 (3 Std. 16 Min., 1 Umstieg)",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "bellenz",
+   "calls": [
+    {
+     "asked": "Bellenz",
+     "resolved": "Bellach",
+     "resolved_id": "8500205",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Bellinzona",
+     "resolved": "Bellinzona",
+     "resolved_id": "8505213",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Nächster Zug: **06:05 ab Zürich HB → 07:42 in Bellinzona**, 1 Umstieg, Dauer 1 Std. 37 Min.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "neuenburg",
+   "calls": [
+    {
+     "asked": "Neuenburg",
+     "resolved": "Neuenburg(Baden)",
+     "resolved_id": "8030446",
+     "foreign": true,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Neuchâtel",
+     "resolved": "Neuchâtel",
+     "resolved_id": "8504221",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Der nächste Zug fährt um 02:02 Uhr ab Zürich HB und kommt um 06:28 Uhr in Neuchâtel an (1 Umstieg, 4 Std. 26 Min.).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "soleure",
+   "calls": [
+    {
+     "asked": "Soleure",
+     "resolved": "Moutier, Rue de Soleure",
+     "resolved_id": "8576481",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Prochain train : départ 01:02 de Zürich HB, arrivée 03:36 à Solothurn, durée 2h34, 1 correspondance.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "vivis",
+   "calls": [
+    {
+     "asked": "Vivis",
+     "resolved": "Visp",
+     "resolved_id": "8501605",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    }
+   ],
+   "answer": "",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "briga",
+   "calls": [
+    {
+     "asked": "Brig",
+     "resolved": "Brig",
+     "resolved_id": "8501609",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo treno parte da Zürich HB alle 01:02, arrivo a Brig alle 07:02. Durata 6 ore, 3 cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "soletta",
+   "calls": [
+    {
+     "asked": "Soletta",
+     "resolved": "Chur, Boletta",
+     "resolved_id": "8595001",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Solothurn",
+     "resolved": "Solothurn, Hauptbahnhof",
+     "resolved_id": "8572373",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Prossimo treno da Zürich HB per Soletta (Solothurn):\n\nPartenza 01:02, arrivo 03:36 — durata 2h34, 1 cambio.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "berna",
+   "calls": [
+    {
+     "asked": "Berna",
+     "resolved": "Bernau (Schw), Weierle Strasse",
+     "resolved_id": "1100112",
+     "foreign": true,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Bern",
+     "resolved": "Bern",
+     "resolved_id": "8507000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo treno parte alle 01:02 da Zürich HB per Berna, arrivo alle 02:04. Durata 1h02, diretto.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "ginevra",
+   "calls": [
+    {
+     "asked": "Ginevra",
+     "resolved": "Lugano, Via Ginevra",
+     "resolved_id": "8588108",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Genève",
+     "resolved": "Genève",
+     "resolved_id": "8501008",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Il prossimo treno per Ginevra (Genève) parte da Zürich HB alle 01:02 e arriva alle 05:43. Durata 4h41, con 3 cambi.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "basle",
+   "calls": [
+    {
+     "asked": "Basle",
+     "resolved": "Olten, Baslerstrasse",
+     "resolved_id": "8578039",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Next train: Zürich HB 00:08 → Basel SBB 01:16 (1h 07, direct).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "bale",
+   "calls": [
+    {
+     "asked": "Bâle",
+     "resolved": "Balerna",
+     "resolved_id": "8505306",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Basel",
+     "resolved": "Basel SBB",
+     "resolved_id": "8500010",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Le prochain train part à 00:08 de Zürich HB et arrive à 01:16 à Basel SBB, direct (1 h 07).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "mailand",
+   "calls": [
+    {
+     "asked": "Mailand",
+     "resolved": null,
+     "resolved_id": null,
+     "foreign": null,
+     "blocked": false,
+     "renamed": false
+    }
+   ],
+   "answer": "Leider wurde keine Verbindung von Zürich HB nach Mailand gefunden.",
+   "grade": "no_answer",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "lucerne",
+   "calls": [
+    {
+     "asked": "Lucerne",
+     "resolved": "Lucens",
+     "resolved_id": "8504121",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Next direct train from Zürich HB to Luzern departs at 00:10 and arrives at 00:51 (41 min).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "coire",
+   "calls": [
+    {
+     "asked": "Coire",
+     "resolved": "Commeire",
+     "resolved_id": "8501530",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Chur",
+     "resolved": "Chur",
+     "resolved_id": "8509000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "À 00h23 de Zürich HB, arrivée 01h48 à Coire (Chur), direct (1h25).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "airport",
+   "calls": [
+    {
+     "asked": "Zurich Airport",
+     "resolved": "Zürich, Sportweg",
+     "resolved_id": "8591374",
+     "foreign": false,
+     "blocked": true,
+     "renamed": false
+    },
+    {
+     "asked": "Zürich Flughafen",
+     "resolved": "Zürich Flughafen, Bahnhof",
+     "resolved_id": "8573205",
+     "foreign": false,
+     "blocked": false,
+     "renamed": true
+    }
+   ],
+   "answer": "Next train from Bern to Zürich Flughafen departs at 01:06, arrives 03:14 (2h 08, 1 transfer).",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  },
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "question": "ctl-luzern",
+   "calls": [
+    {
+     "asked": "Luzern",
+     "resolved": "Luzern",
+     "resolved_id": "8505000",
+     "foreign": false,
+     "blocked": false,
+     "renamed": false
+    }
+   ],
+   "answer": "Nächster Zug: 00:10 ab Zürich HB → 00:51 Luzern, direkt, 41 Min.",
+   "grade": "right",
+   "reason": "",
+   "cost_usd": 0.0
+  }
+ ]
+}
